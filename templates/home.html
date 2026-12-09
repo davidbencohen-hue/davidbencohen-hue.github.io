@@ -250,6 +250,25 @@ a{color:inherit}
 html:has(body.iphone),body.iphone{overflow:hidden;height:100%;overscroll-behavior:none}
 body.iphone .below{display:none}
 body.iphone #stage{position:fixed;inset:0;height:auto}
+
+/* Real screenshots */
+.wd.photo{background:#111;padding:0}
+.wd.photo>img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.wd.photo .cap{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:14px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:12.5px;font-weight:600}
+.wd.photo .cap img{width:20px;height:20px;border-radius:5px}
+.note{border-radius:22px;padding:12px 14px;display:flex;gap:11px;background:rgba(40,40,46,.5);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3);overflow:hidden;isolation:isolate;text-align:left}
+.note img{width:38px;height:38px;border-radius:9px;flex:none}
+.note .t{display:flex;justify-content:space-between;font-size:13px;opacity:.7}
+.note .h{font-size:15px;font-weight:600;margin-top:1px}
+.note .b{font-size:14px;opacity:.85;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 24px 10px;margin:0 -24px 14px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car img{height:440px;border-radius:22px;flex:none;scroll-snap-align:start;box-shadow:0 0 0 .5px rgba(255,255,255,.15)}
+.iphone .car img{height:380px}
+.feat2{display:flex;flex-direction:column;gap:10px;margin:4px 0 6px}
+.feat2 div{font-size:14.5px;line-height:1.45;opacity:.85}
+.feat2 b{display:block;opacity:1;font-size:15px}
+.soonbig{font-size:15px;opacity:.7;margin:-6px 0 14px}
 </style>
 </head>
 <body>
@@ -264,11 +283,7 @@ body.iphone #stage{position:fixed;inset:0;height:auto}
    <section id="lock" aria-label="Lock Screen">
     <div class="dt" id="lkD"></div>
     <div class="tm" id="lkT">9:41</div>
-    <div class="acts">
-     <div class="la"><span class="ic"><img src="/icons/pacebar.png" alt="" style="border-radius:9px"></span><div style="flex:1"><div class="t">Pacebar · Squats</div><div class="meter"><span id="laPB"></span><em id="laPM"></em></div></div><div class="r"><div class="big" id="laPN">84</div><div class="t">of 130</div></div></div>
-     <div class="la"><span class="ic"><img src="/icons/headsup.png" alt="" style="border-radius:9px"></span><div><div class="t">Heads Up · Next</div><div class="h" id="laHN">Design review</div></div><div class="r"><div class="big" id="laHM">12</div><div class="t">minutes</div></div></div>
-     <div class="la"><span class="ic"><img src="/icons/tilday.png" alt="" style="border-radius:9px"></span><div><div class="t">Tilday</div><div class="h">New Year's Day</div></div><div class="r"><div class="big" id="laTD">23</div><div class="t">days</div></div></div>
-    </div>
+    <div class="acts" id="notes"></div>
     <button class="hint" id="unlock"><i></i>Swipe up or click to open</button>
    </section>
 
@@ -286,12 +301,11 @@ body.iphone #stage{position:fixed;inset:0;height:auto}
 <section class="below" aria-labelledby="appsH">
  <h2 id="appsH">Apps by David Cohen</h2>
  <p>Free iPhone, iPad and Mac apps. Every feature is free, nothing is collected, and smart features run on your device.</p>
- <nav class="applinks" id="applinks">
+ <nav class="applinks">
   <a href="/tilday/"><img src="/icons/tilday.png" alt=""><span><b>Tilday</b><small>Countdowns &amp; trip plans</small></span></a>
   <a href="/steward/"><img src="/icons/steward.png" alt=""><span><b>Steward</b><small>Family lists, events &amp; reminders</small></span></a>
   <a href="/tock/"><img src="/icons/tock.png" alt=""><span><b>Tock</b><small>Visual routine timer</small></span></a>
-  <a href="/pacebar/"><img src="/icons/pacebar.png" alt=""><span><b>Pacebar</b><small>Coming soon</small></span></a>
-  <a href="/headsup/"><img src="/icons/headsup.png" alt=""><span><b>Heads Up</b><small>Coming soon</small></span></a>
+  <a href="/apps/"><img src="/icons/pacebar.png" alt=""><span><b>All apps</b><small>Including what's coming next</small></span></a>
  </nav>
  <p class="fine">© <span id="yr">2026</span> David Cohen · Dallas, Texas · <a href="mailto:davidben13@gmail.com">davidben13@gmail.com</a> · <a href="/llms.txt">llms.txt</a></p>
 </section>
@@ -301,64 +315,60 @@ body.iphone #stage{position:fixed;inset:0;height:auto}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SCR=$('#screen'),DEV=$('#device'),STAGE=$('#stage');
 const byId=Object.fromEntries(APPS.map(a=>[a.slug,a]));
-const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const RENDERS=window.RENDERS||{},STORE=window.STORE||{};
 const fmt=d=>(d.getHours()%12||12)+':'+pad(d.getMinutes());
 let MODE='',SCALE=1;
-
-/* ---------- state ---------- */
-const S={reps:84,goal:130,checked:{},bug:['truck','yellow','toy'],lvl:7,tStep:1,tStart:Date.now()-50000,typed:'',hu:'list',
- lists:{Target:['Diapers','Wipes'],Costco:['Silk almond milk','Fage 5% yogurt','Heavy-duty foil','Tillamook cheddar','Blueberries','Paper towels'],'To-do':['Call the plumber'],Calendar:['Soccer · Saturday 9:00']}};
-const ROUT=[['👕','Get dressed',2],['🥣','Breakfast',3],['🪥','Brush teeth',2],['👟','Shoes on',1]];
 
 /* ---------- icons ---------- */
 const GLYPH={about:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.2-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg>',
  web:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1a8cff"/><circle cx="12" cy="12" r="8.6" fill="none" stroke="#fff" stroke-width=".6" stroke-dasharray="0.5 1.6"/><path d="M15.8 8.2 10.6 10.6 8.2 15.8l5.2-2.4Z" fill="#ff3b30"/><path d="M8.2 15.8 10.6 10.6l2.8 2.8Z" fill="#fff"/></svg>',
  contact:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>'};
+const LABEL={about:'About',contact:'Contact',web:'Website'};
 function icon(slug,size){
  const a=byId[slug];
  if(a)return `<span class="ic" style="width:${size}px;height:${size}px"><img src="${a.icon}" alt=""></span>`;
  return `<span class="ic glyph g-${slug==='contact'?'mail':slug==='web'?'web':'about'}" style="width:${size}px;height:${size}px">${GLYPH[slug]}</span>`;
 }
-const LABEL={about:'About',contact:'Contact',web:'Website'};
 const href=s=>byId[s]?('/'+s+'/'):s==='contact'?'mailto:'+SITE.email:s==='web'?'/apps/':'/#about';
-function appEl(slug,size){return `<a class="app" href="${href(slug)}"${slug==='web'?'':` data-open="${slug}"`}>${icon(slug,size)}<span>${byId[slug]?byId[slug].name:LABEL[slug]}</span></a>`}
+const opens=s=>s==='web'||s==='contact'?'':` data-open="${s}"`;
+function appEl(slug,size){return `<a class="app" href="${href(slug)}"${opens(slug)}>${icon(slug,size)}<span>${byId[slug]?byId[slug].name:LABEL[slug]}</span></a>`}
 
-/* ---------- widgets ---------- */
-const REAL=(slug,key)=>((window.RENDERS||{})[slug]||{})[key];
-const realWd=(slug,key,href,label)=>`<a class="wd real" href="${href}" data-open="${slug}"><img src="${REAL(slug,key)}" alt="${label}"></a>`;
-const W={
- about:()=>`<a class="wd glass w-about" href="/#about" data-open="about"><div class="k"><span>${SITE.name}</span><span>${SITE.location}</span></div><h1>Small apps for everyday life.</h1><p>Free, private apps for iPhone, iPad and Mac. Everything here is live. Tap anything.</p></a>`,
- tilday:()=>REAL('tilday','widget-small')?realWd('tilday','widget-small',byId.tilday?'/tilday/':'#','Tilday widget'):`<a class="wd w-til" href="/tilday/" data-open="tilday"><div class="t">New Year's Day</div><div class="n" id="wTD">23</div><div class="d">days</div><span class="wl">Tilday</span></a>`,
- pacebar:()=>REAL('pacebar','widget-small')?realWd('pacebar','widget-small',byId.pacebar?'/pacebar/':'#','Pacebar widget'):`<a class="wd w-pace" href="/pacebar/" data-open="pacebar"><div class="h"><span>Squats</span><em id="wPS">On pace</em></div><div class="gauge"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10" stroke-dasharray="193 258" transform="rotate(135 50 50)" stroke-linecap="round"/><circle id="wPR" cx="50" cy="50" r="41" fill="none" stroke="#ff8a3d" stroke-width="10" stroke-dasharray="0 258" transform="rotate(135 50 50)" stroke-linecap="round" style="transition:stroke-dasharray .5s"/></svg><div class="v"><b id="wPN">84</b><small>of 130</small></div></div><button data-act="p10">+10</button><span class="wl">Pacebar</span></a>`,
- tock:()=>`<a class="wd w-tock" href="/tock/" data-open="tock"><div class="l"><div class="k">Morning</div><div class="now" id="wTN"></div><div class="left" id="wTL"></div><div class="bl" id="wTB"></div></div><ol id="wTS"></ol><span class="wl">Tock</span></a>`,
- headsup:()=>REAL('headsup','widget-medium')?realWd('headsup','widget-medium',byId.headsup?'/headsup/':'#','Heads Up widget'):`<a class="wd w-hu" href="/headsup/" data-open="headsup"><div class="k"><span>Today</span><span id="wHD"></span></div><div id="wHE" style="display:flex;flex-direction:column;gap:9px"></div><span class="wl">Heads Up</span></a>`,
- steward:()=>REAL('steward','widget-medium')?realWd('steward','widget-medium',byId.steward?'/steward/':'#','Steward widget'):`<a class="wd w-stw" href="/steward/" data-open="steward"><div class="k"><img src="/icons/steward.png" alt="" style="width:20px;height:20px;border-radius:5px">Costco<span id="wSN"></span></div><ul id="wSL"></ul><span class="wl">Steward</span></a>`,
- spellbug:()=>`<a class="wd w-bug" href="#" data-open="spellbug"><div class="h"><span>Spellbug</span><span id="wBL">Level 7</span></div><div class="st"><svg class="creature" id="wBC" width="86" height="76" viewBox="0 0 86 76" aria-hidden="true"></svg></div><div class="tiles" id="wBT"></div><span class="wl">Spellbug</span></a>`
-};
+/* ---------- widgets: only real pictures ---------- */
+// A real widget drawn by the app's own code (renders/<app>/); until then, a real App Store screenshot as a photo widget.
+function widget(slug,want,shot){
+ const r=(RENDERS[slug]||{})[want];
+ if(r)return `<a class="wd real" href="${href(slug)}" data-open="${slug}"><img src="${r}" alt="${esc(byId[slug].name)} widget"></a>`;
+ const s=(STORE[slug]||{})[shot];
+ if(!s)return '';
+ return `<a class="wd photo" href="${href(slug)}" data-open="${slug}"><img class="shot" src="${s}" alt="${esc(byId[slug].name)} on iPhone"><span class="cap"><img src="${byId[slug].icon}" alt="">${esc(byId[slug].name)}</span></a>`;
+}
+const ABOUT=()=>`<a class="wd glass w-about" href="/#about" data-open="about"><div class="k"><span>${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div><h1>Small apps for everyday life.</h1><p>Free, private apps for iPhone, iPad and Mac. Tap any app to see it.</p></a>`;
 
 /* ---------- layouts (points) ---------- */
-// iPad Pro 13" landscape: 1376 x 1032. 10 x 6 grid of 120pt cells starting at (88,62).
-const IPAD={w:1376,h:1032,cell:120,x0:88,y0:62,icon:84,
- pages:[[
-  ['w','about',0,0,4,2],['w','tilday',4,0,2,2],['w','pacebar',6,0,2,2],
+// iPad Pro 13" landscape, 1376 x 1032: 10 x 6 grid of 120pt cells from (88,62).
+const IPAD={cell:120,x0:88,y0:62,icon:84,pages:[[
+  ['about',0,0,4,2],
+  ['w','tilday','widget-small','iphone-1',4,0,2,2],['w','tock','widget-small','iphone-1',6,0,2,2],
   ['a','tilday',8,0],['a','steward',9,0],['a','tock',8,1],['a','pacebar',9,1],
-  ['w','tock',0,2,4,2],['w','headsup',4,2,4,2],
-  ['a','headsup',8,2],['a','spellbug',9,2],['a','about',8,3],['a','contact',9,3],
-  ['w','steward',0,4,4,2],['w','spellbug',4,4,2,2]
- ]],
- dock:['tilday','steward','tock','pacebar','headsup','spellbug','|','about','contact','web'],dockIcon:70};
-// iPhone 17 Pro: 402 wide. 4 columns of ~88.5pt.
-const IPH={w:402,cell:88.5,x0:24,y0:70,icon:64,
- pages:[[
-  ['w','about',0,0,4,2],['w','tilday',0,2,2,2],['w','pacebar',2,2,2,2],
-  ['a','headsup',0,4],['a','spellbug',1,4],['a','about',2,4],['a','contact',3,4],
-  ['a','pacebar',0,5]
+  ['w','steward','widget-medium','iphone-1',0,2,2,2],['w','tilday','widget-large','iphone-5',2,2,2,2],
+  ['w','steward','widget-small','iphone-3',4,2,2,2],['w','tilday','widget-medium','iphone-6',6,2,2,2],
+  ['a','headsup',8,2],['a','spellbug',9,2],['a','about',8,3],['a','web',9,3],
+  ['w','tock','widget-medium','iphone-3',0,4,2,2],['w','tilday','widget-xl','iphone-3',2,4,2,2],['w','steward','widget-large','iphone-4',4,4,2,2],['w','tilday','widget-xx','iphone-2',6,4,2,2]
+ ]],dock:['tilday','steward','tock','pacebar','headsup','spellbug','|','about','contact','web'],dockIcon:70};
+// iPhone 17 Pro: 402 wide, 4 columns.
+const IPH={cell:88.5,x0:24,y0:70,icon:64,pages:[[
+  ['about',0,0,4,2],
+  ['w','tilday','widget-small','iphone-1',0,2,2,2],['w','steward','widget-small','iphone-1',2,2,2,2],
+  ['a','tilday',0,4],['a','steward',1,4],['a','tock',2,4],['a','pacebar',3,4],
+  ['a','headsup',0,5],['a','spellbug',1,5],['a','about',2,5],['a','contact',3,5]
  ],[
-  ['w','tock',0,0,4,2],['w','headsup',0,2,4,2],['w','steward',0,4,4,2]
- ]],
- dock:['tilday','steward','tock','web'],dockIcon:64};
+  ['w','tock','widget-small','iphone-1',0,0,2,2],['w','tilday','widget-medium','iphone-5',2,0,2,2],
+  ['w','steward','widget-medium','iphone-3',0,2,2,2],['w','tilday','widget-large','iphone-6',2,2,2,2],
+  ['w','tock','widget-medium','iphone-3',0,4,2,2],['w','steward','widget-large','iphone-4',2,4,2,2]
+ ]],dock:['tilday','steward','tock','web'],dockIcon:64};
 
 function buildHome(){
  const L=MODE==='ipad'?IPAD:IPH,g=MODE==='ipad'?28:22;
@@ -366,20 +376,26 @@ function buildHome(){
  L.pages.forEach(items=>{
   const p=document.createElement('div');p.className='page';
   p.innerHTML=items.map(it=>{
-   if(it[0]==='a'){const [_,s,c,r]=it;const x=L.x0+c*L.cell+(L.cell-L.icon)/2,y=L.y0+r*L.cell+(MODE==='ipad'?8:6);
+   if(it[0]==='a'){const [,s,c,r]=it;const x=L.x0+c*L.cell+(L.cell-L.icon)/2,y=L.y0+r*L.cell+(MODE==='ipad'?8:6);
     return `<div class="item" style="left:${x}px;top:${y}px;width:${L.icon}px">${appEl(s,L.icon)}</div>`}
-   const [_,k,c,r,cw,rh]=it;const x=L.x0+c*L.cell+g/2,y=L.y0+r*L.cell+g/2-(MODE==='ipad'?0:4),w=cw*L.cell-g,h=rh*L.cell-g;
-   return `<div class="item" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex">${W[k]().replace('class="wd','style="flex:1" class="wd')}</div>`;
+   let html,c,r,cw,rh;
+   if(it[0]==='about'){[,c,r,cw,rh]=it;html=ABOUT()}else{let s,want,shot;[,s,want,shot,c,r,cw,rh]=it;html=widget(s,want,shot)}
+   if(!html)return '';
+   const x=L.x0+c*L.cell+g/2,y=L.y0+r*L.cell+g/2-(MODE==='ipad'?0:4),w=cw*L.cell-g,h=rh*L.cell-g;
+   return `<div class="item" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex">${html.replace('class="wd','style="flex:1" class="wd')}</div>`;
   }).join('');
   pages.appendChild(p);
  });
  $('#dots').innerHTML=L.pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
  $('#dots').style.display=L.pages.length>1?'flex':'none';
- const dk=MODE==='ipad'?'bottom:126px':'bottom:110px';$('#dots').setAttribute('style',$('#dots').getAttribute('style')+';'+dk);
- $('#dock').innerHTML=L.dock.map(s=>s==='|'?'<span class="sep"></span>':`<a href="${href(s)}"${s==='web'?'':` data-open="${s}"`} title="${byId[s]?byId[s].name:LABEL[s]}">${icon(s,L.dockIcon)}</a>`).join('');
+ $('#dots').style.bottom=MODE==='ipad'?'126px':'110px';
+ $('#dock').innerHTML=L.dock.map(s=>s==='|'?'<span class="sep"></span>':`<a href="${href(s)}"${opens(s)} title="${byId[s]?byId[s].name:LABEL[s]}">${icon(s,L.dockIcon)}</a>`).join('');
  pages.onscroll=()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);$$('#dots i').forEach((d,j)=>d.classList.toggle('on',i===j))};
- $('#wBC')&&($('#wBC').innerHTML=creature(S.lvl));renderStw();tick();markDock();
+ markDock();
 }
+
+/* ---------- Lock Screen: one notification per released app, in its own words ---------- */
+$('#notes').innerHTML=APPS.filter(a=>a.released).map((a,i)=>`<div class="note"><img src="${a.icon}" alt=""><div style="flex:1;min-width:0"><div class="t"><span>${esc(a.name)}</span><span>${['now','2m ago','9m ago'][i]||''}</span></div><div class="h">${esc(a.subtitle)}</div><div class="b">${esc(a.summary)}</div></div></div>`).join('');
 
 /* ---------- fit device to window ---------- */
 function fit(){
@@ -404,94 +420,28 @@ let sy=null;$('#lock').addEventListener('pointerdown',e=>sy=e.clientY);
 $('#lock').addEventListener('pointerup',e=>{if(sy!==null&&(sy-e.clientY>30||Math.abs(sy-e.clientY)<6))unlock();sy=null});
 $('#lock').addEventListener('wheel',e=>{if(e.deltaY>15)unlock()},{passive:true});
 $('.sb').style.pointerEvents='auto';$('.sb').onclick=e=>{if(SCR.classList.contains('home')&&e.clientX<200)lock()};
+function tick(){const n=new Date();const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+ set('sbT',fmt(n));set('lkT',fmt(n));set('sbD',n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).replace(',',''));
+ set('lkD',n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}
 
-/* ---------- time values ---------- */
-const ny=()=>new Date(new Date().getFullYear()+1,0,1);
-function until(t){let s=Math.max(0,Math.floor((t-Date.now())/1000));return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
-function events(){const n=new Date(),b=new Date(n);b.setSeconds(0,0);const m=b.getMinutes();b.setMinutes(m<45?(Math.floor(m/15)+1)*15:60);
- const add=k=>new Date(b.getTime()+k*60000);return[{nm:'Design review',t:b,c:'#0a84ff'},{nm:'School pickup',t:add(90),c:'#ff9f0a'},{nm:'Soccer practice',t:add(210),c:'#30d158'}]}
-function pace(){const n=new Date(),a=new Date(n),b=new Date(n);a.setHours(9,0,0,0);b.setHours(17,0,0,0);const f=Math.min(1,Math.max(0,(n-a)/(b-a)));return{f,exp:Math.round(S.goal*f)}}
-function tockSt(){let i=S.tStep%ROUT.length,tot=ROUT[i][2]*60,el=Math.floor((Date.now()-S.tStart)/1000);
- if(el>=tot){S.tStep++;S.tStart=Date.now();i=S.tStep%ROUT.length;el=0;tot=ROUT[i][2]*60}return{i,left:tot-el,n:ROUT[i][2]*6,gone:Math.floor(el/10)}}
-const leftTxt=s=>{const m=Math.floor(s/60),r=s%60;return m?plural(m,'minute')+(r?' '+r+' s':''):plural(r,'second')};
-function blocks(el,st){if(!el)return;if(el.childElementCount!==st.n){el.innerHTML='<i></i>'.repeat(st.n)}[...el.children].forEach((b,i)=>b.classList.toggle('x',i<st.gone))}
-function steps(el,st){if(el)el.innerHTML=ROUT.map((r,i)=>`<li class="${i<st.i?'dn':i===st.i?'on':''}"><span>${r[0]} ${r[1]}</span><span>${r[2]} min</span></li>`).join('')}
-
-function creature(l){const hue=[190,170,150,280,320,20,200,230][l%8],s=Math.min(1,.62+l*.04),k=Math.min(9,Math.floor(l/2)+2);let sp='';
- for(let i=0;i<k;i++){const a=Math.PI*(1.05+i*(.9/(k-1||1)));sp+=`<circle cx="${43+Math.cos(a)*32*s}" cy="${48+Math.sin(a)*28*s}" r="${4+l*.25}" fill="hsl(${hue+30} 90% 75%)"/>`}
- return `<defs><radialGradient id="cg${l}" cx="40%" cy="35%"><stop offset="0" stop-color="hsl(${hue} 100% 82%)"/><stop offset="1" stop-color="hsl(${hue+20} 80% 45%)"/></radialGradient></defs>${sp}<ellipse cx="43" cy="48" rx="${34*s}" ry="${27*s}" fill="url(#cg${l})"/><ellipse cx="34" cy="45" rx="5.5" ry="7" fill="#fff" class="eye"/><ellipse cx="52" cy="45" rx="5.5" ry="7" fill="#fff" class="eye"/><circle cx="35" cy="46" r="3" fill="#111" class="eye"/><circle cx="53" cy="46" r="3" fill="#111" class="eye"/><path d="M37 57q6 5 12 0" stroke="#111" stroke-width="2.2" fill="none" stroke-linecap="round"/>`}
-
-const DEMO=['TRUCK','YELLOW','WHEELS','DUMP','TOY'];let di=0,dl=0;
-function spellDemo(){const el=$('#wBT');if(!el)return;const w=DEMO[di%DEMO.length];if(dl===0)el.innerHTML='';
- if(dl<w.length){el.insertAdjacentHTML('beforeend',`<span class="tile">${w[dl]}</span>`);dl++}else if(dl<w.length+6)dl++;else{di++;dl=0}}
-
-function renderStw(){const it=S.lists.Costco;const el=$('#wSL');if(!el)return;$('#wSN').textContent=it.filter(i=>!S.checked[i]).length+' left';
- el.innerHTML=it.slice(0,MODE==='ipad'?6:6).map(i=>`<li class="${S.checked[i]?'on':''}" data-item="${i}"><span class="ck">${S.checked[i]?'<svg width="10" height="10" viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>':''}</span><span>${i}</span></li>`).join('')}
-function renderPace(){const p=pace(),f=Math.min(1,S.reps/S.goal),diff=S.reps-p.exp;
- const st=S.reps>=S.goal?'Done!':diff>=0?'On pace':Math.abs(diff)+' behind';
- const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
- set('wPN',S.reps);set('laPN',S.reps);set('wPS',st);set('apN',S.reps);
- const r=$('#wPR');if(r)r.setAttribute('stroke-dasharray',(f*193)+' 258');
- const ar=$('#apR');if(ar)ar.setAttribute('stroke-dasharray',(f*193)+' 258');
- const am=$('#apM');if(am)am.textContent=S.reps>=S.goal?'Goal hit. Nice work.':diff>=0?'On pace for '+S.goal+' by 5 p.m.':Math.abs(diff)+' behind pace. One set catches you up.';
- $('#laPB').style.width=f*100+'%';$('#laPM').style.left=p.f*100+'%'}
-function addReps(n){S.reps=Math.min(S.goal,S.reps+n);renderPace();if(S.reps>=S.goal)setTimeout(()=>{S.reps=0;renderPace()},4000)}
-
-function tick(){
- const n=new Date();const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
- set('sbT',fmt(n));set('lkT',fmt(n));
- set('sbD',n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).replace(',',''));
- set('lkD',n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));
- const u=until(ny());set('wTD',u.d);set('laTD',u.d);
- const ev=events(),mins=Math.max(0,Math.round((ev[0].t-n)/60000));set('laHN',ev[0].nm);set('laHM',mins);
- set('wHD',n.toLocaleDateString('en-US',{weekday:'long'}));
- const he=$('#wHE');if(he)he.innerHTML=ev.map((e,i)=>`<div class="ev ${i?'':'first'}"><i style="background:${e.c}"></i><span class="tm">${fmt(e.t)}</span><span class="nm">${e.nm}</span>${i?'':`<span class="pill">in ${mins} min</span>`}</div>`).join('');
- const st=tockSt();set('wTN',ROUT[st.i][0]+' '+ROUT[st.i][1]);set('wTL',leftTxt(st.left)+' left');blocks($('#wTB'),st);steps($('#wTS'),st);
- blocks($('#apB'),st);steps($('#apS'),st);set('apTN',ROUT[st.i][0]+' '+ROUT[st.i][1]);set('apTL',leftTxt(st.left)+' left');
- renderPace();
- $$('#tilCards [data-t]').forEach(c=>{const p=until(+c.dataset.t);c.querySelector('.n').textContent=p.d;c.querySelector('.s').textContent=pad(p.h)+':'+pad(p.m)+':'+pad(p.s)});
- if($('#huPrev'))renderHU();
-}
-
-/* ---------- app windows ---------- */
-const nd=(m,d)=>{const n=new Date();let t=new Date(n.getFullYear(),m,d);if(t<n)t=new Date(n.getFullYear()+1,m,d);return t};
-const links=a=>{const r=a.released;return `<div class="btns">${r?`<a class="pri" href="${a.appStoreUrl}" target="_blank" rel="noopener">App Store</a>`:'<span>Coming soon</span>'}<a href="/${a.slug}/">Details</a>${a.privacyUrl?`<a href="${a.privacyUrl}">Privacy</a>`:''}${a.supportUrl?`<a href="${a.supportUrl}">Support</a>`:''}</div>`};
-const hdr=s=>{const a=byId[s];const r=(window.RENDERS||{})[s]||{};const pics=Object.keys(r).filter(k=>k.startsWith('screen')).map(k=>`<img src="${r[k]}" alt="${a.name} screenshot" style="height:420px;border-radius:24px;flex:none">`).join('');return (pics?`<div style="display:flex;gap:12px;overflow-x:auto;margin:6px 0 16px">${pics}</div>`:'')+`<div class="ah">${icon(s,76)}<div><h2>${a.name}</h2><p>${a.subtitle}${a.released?'':' · Coming soon'}</p></div></div>`};
-const APPW={
- tilday:{w:700,h:640,html:()=>`${hdr('tilday')}<p class="ap">${byId.tilday.description}</p><div class="cards" id="tilCards">${[["New Year's Day",ny(),'#1b8b83'],["Valentine's Day",nd(1,14),'#b0306a'],['First day of summer',nd(5,20),'#e2622b'],['Halloween',nd(9,31),'#5b3fb5']].map(([l,t,c])=>`<div class="cd" data-t="${+t}" style="background:linear-gradient(160deg,${c},#111)"><b>${l}</b><div><div class="n">0</div><div class="s"></div></div></div>`).join('')}</div>${links(byId.tilday)}`},
- steward:{w:720,h:640,html:()=>`${hdr('steward')}<p class="ap">Say it once and Steward files it. Try it:</p><form class="inp" id="sF"><input id="sI" placeholder="Milk from Target and soccer Saturday at 9" aria-label="Tell Steward anything"><button>Add</button></form><div class="lists" id="sL"></div><p class="note">This web demo is a simple imitation. The real app reads notes with Apple's on-device intelligence, on your iPhone.</p>${links(byId.steward)}`,
-  init(){drawLists();$('#sF').onsubmit=e=>{e.preventDefault();parseSt($('#sI').value.trim()||$('#sI').placeholder);$('#sI').value=''}}},
- tock:{w:640,h:640,html:()=>`${hdr('tock')}<p class="ap">Time you can see. Each square is 10 seconds and each row a minute, emptying from the top.</p><div class="grp" style="display:flex;gap:22px;flex-wrap:wrap"><div style="flex:1;min-width:230px"><div style="font-size:24px;font-weight:800" id="apTN"></div><div style="opacity:.6;margin:2px 0 12px" id="apTL"></div><div class="bb" id="apB"></div></div><ol id="apS" style="list-style:none;padding:0;margin:0;min-width:170px;display:flex;flex-direction:column;gap:8px"></ol></div><button class="did" data-act="did">I did it!</button>${links(byId.tock)}`},
- pacebar:{w:600,h:600,html:()=>`${hdr('pacebar')}<div class="grp" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap"><div class="gauge" style="width:150px;height:150px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10" stroke-dasharray="193 258" transform="rotate(135 50 50)" stroke-linecap="round"/><circle id="apR" cx="50" cy="50" r="41" fill="none" stroke="#ff8a3d" stroke-width="10" stroke-dasharray="0 258" transform="rotate(135 50 50)" stroke-linecap="round" style="transition:stroke-dasharray .5s"/></svg><div class="v"><b id="apN" style="font-size:40px">84</b><small>of 130</small></div></div><div style="flex:1;min-width:180px"><div style="font-weight:700;font-size:18px" id="apM"></div><div style="display:flex;gap:8px;margin-top:14px"><button data-act="p1" style="flex:1;height:44px;border-radius:22px;background:#3a3a3c;font-weight:700">+1</button><button data-act="p10" style="flex:1;height:44px;border-radius:22px;background:#ff8a3d;font-weight:700">+10</button></div></div></div><p class="ap">${byId.pacebar.summary} The card on this iPad's Lock Screen is live too.</p>${links(byId.pacebar)}`,init(){renderPace()}},
- headsup:{w:620,h:560,html:()=>`${hdr('headsup')}<p class="ap">What's now and what's next, on your Lock Screen. Flip layouts:</p><div class="seg" id="huSeg"><button class="on" data-v="list">Next events</button><button data-v="next">Up next</button><button data-v="day">Day</button></div><div class="grp" id="huPrev"></div><p class="ap">${byId.headsup.summary}</p>${links(byId.headsup)}`,
-  init(){S.hu='list';$('#huSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.hu=b.dataset.v;$$('#huSeg button').forEach(x=>x.classList.toggle('on',x===b));renderHU()};renderHU()}},
- spellbug:{w:620,h:680,html:()=>`${hdr('spellbug')}<div class="grp" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 200 130" style="width:200px;height:130px;border-radius:12px;background:#cfe9ff" role="img" aria-label="A yellow toy dump truck"><rect y="100" width="200" height="30" fill="#9fd18b"/><path d="M30 60h70l18-26h40l12 26v30H30Z" fill="#f6c31c"/><rect x="122" y="38" width="30" height="20" rx="3" fill="#bfe6ff"/><path d="M26 58 60 24h50l-8 36Z" fill="#e9a90f"/><circle cx="62" cy="95" r="15" fill="#222"/><circle cx="62" cy="95" r="6" fill="#999"/><circle cx="145" cy="95" r="15" fill="#222"/><circle cx="145" cy="95" r="6" fill="#999"/></svg><div style="flex:1;display:flex;flex-direction:column;align-items:center"><svg id="apC" class="creature" width="110" height="96" viewBox="0 0 86 76" aria-hidden="true"></svg><b id="apL"></b></div></div><p style="margin:12px 0 0;font-weight:600">Spell words that describe the picture. Type on your keyboard or tap the letters.</p><div class="tiles" id="bT" style="margin-top:10px;min-height:32px"></div><div id="bF" style="text-align:center;font-weight:700;height:22px;margin-top:6px"></div><div class="kb" id="bK"></div><div class="found" id="bW"></div>${links(byId.spellbug)}`,
-  init(){drawBug();$('#bK').innerHTML='QWERTYUIOPASDFGHJKLZXCVBNM'.split('').map(c=>`<button data-k="${c}">${c}</button>`).join('')+'<button class="w" data-k="DEL">⌫</button><button class="w" data-k="GO" style="background:#30d158;box-shadow:0 3px 0 #1f8a3a">Check</button>';S.typed='';
-   $('#bK').onclick=e=>{const b=e.target.closest('button');if(!b)return;key(b.dataset.k)}}},
- about:{w:600,h:560,title:'About',html:()=>`<div class="ah">${icon('about',76)}<div><h2>${SITE.name}</h2><p>${SITE.location}</p></div></div><p class="ap">${SITE.about}</p>${SITE.principles.map(([t,d])=>`<div class="grp" style="padding:12px 16px;margin-bottom:8px"><b>${t}</b><div style="opacity:.7;font-size:14px;margin-top:2px">${d}</div></div>`).join('')}<div class="btns"><a class="pri" href="${SITE.developerUrl}" target="_blank" rel="noopener">All apps on the App Store</a><a href="mailto:${SITE.email}">${SITE.email}</a></div>`}
-};
-function drawLists(n){const el=$('#sL');if(!el)return;const col={Target:'#e8312f',Costco:'#2f6fdb','To-do':'#f0a32a',Calendar:'#30d158'};
- el.innerHTML=Object.entries(S.lists).map(([k,v])=>`<div class="grp" style="margin:0"><h4><i style="background:${col[k]||'#8e8e93'}"></i>${k}</h4><ul>${v.map(x=>`<li class="${x===n?'new':''}">${x}</li>`).join('')}</ul></div>`).join('')}
-function parseSt(t){const stores=['Target','Costco','Walmart','H-E-B','HEB','Amazon','Whole Foods','Trader Joe\'s'];let last;
- t.split(/,|\band\b|\. /i).map(s=>s.trim()).filter(Boolean).forEach(p=>{let list='To-do',item=p.replace(/^(buy|get|add|remind me to)\s+/i,'');
-  const st=stores.find(s=>new RegExp('\\b(from|at)\\s+'+s.replace(/[-']/g,'.?'),'i').test(p));
-  if(st){list=st==='HEB'?'H-E-B':st;item=item.replace(new RegExp('\\s*(from|at)\\s+'+st.replace(/[-']/g,'.?')+'.*','i'),'')}
-  else if(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|at \d|\d ?(am|pm))\b/i.test(p))list='Calendar';
-  item=item.charAt(0).toUpperCase()+item.slice(1);(S.lists[list]=S.lists[list]||[]).unshift(item);last=item});drawLists(last);renderStw()}
-function renderHU(){const el=$('#huPrev');if(!el)return;const ev=events(),n=new Date(),mins=Math.max(0,Math.round((ev[0].t-n)/60000));
- if(S.hu==='next')el.innerHTML=`<div style="display:flex;align-items:center;gap:14px">${icon('headsup',44)}<div style="flex:1"><div style="font-size:13px;opacity:.6">Up next · ${fmt(ev[0].t)}</div><div style="font-size:21px;font-weight:700">${ev[0].nm}</div></div><div style="text-align:right"><div style="font-size:32px;font-weight:800">${mins}</div><div style="font-size:12px;opacity:.6">minutes</div></div></div><div style="display:flex;gap:8px;margin-top:12px"><span style="flex:1;text-align:center;padding:10px;border-radius:13px;background:#30d158;color:#000;font-weight:700">Join</span><span style="flex:1;text-align:center;padding:10px;border-radius:13px;background:#3a3a3c;font-weight:700">Directions</span></div>`;
- else if(S.hu==='day'){const st=new Date(n);st.setHours(8,0,0,0);const pc=t=>Math.min(100,Math.max(0,(t-st)/432e5*100));
-  el.innerHTML=`<div style="font-size:13px;opacity:.6;margin-bottom:10px">Today, 8 a.m. to 8 p.m.</div><div style="position:relative;height:46px;border-radius:12px;background:#3a3a3c">${ev.map(e=>`<div style="position:absolute;left:${pc(e.t)}%;top:6px;bottom:6px;width:17%;border-radius:8px;background:${e.c};font-size:11px;font-weight:700;padding:4px 6px;overflow:hidden;white-space:nowrap">${e.nm}</div>`).join('')}<div style="position:absolute;left:${pc(n)}%;top:-4px;bottom:-4px;width:2px;background:#fff"></div></div>`}
- else el.innerHTML=`<div style="display:flex;flex-direction:column;gap:9px">${ev.map((e,i)=>`<div class="ev ${i?'':'first'}"><i style="background:${e.c}"></i><span class="tm">${fmt(e.t)}</span><span class="nm">${e.nm}</span>${i?'':`<span class="pill">in ${mins} min</span>`}</div>`).join('')}</div>`}
-const OK=['TRUCK','YELLOW','TOY','WHEEL','WHEELS','TIRE','TIRES','DUMP','DIGGER','GRASS','SKY','BLUE','GREEN','BLACK','BIG','PLAY','DIRT','LOAD','CAB','WINDOW','FOUR','TWO'];
-function drawBug(){const c=creature(S.lvl);$('#apC')&&($('#apC').innerHTML=c);$('#wBC')&&($('#wBC').innerHTML=c);$('#apL')&&($('#apL').textContent='Level '+S.lvl);$('#wBL')&&($('#wBL').textContent='Level '+S.lvl);$('#bW')&&($('#bW').innerHTML=S.bug.map(w=>`<span>${w}</span>`).join(''))}
-function drawTyped(){$('#bT').innerHTML=S.typed.split('').map(c=>`<span class="tile">${c}</span>`).join('')}
-function key(k){if(k==='DEL')S.typed=S.typed.slice(0,-1);else if(k==='GO')return check();else if(S.typed.length<10)S.typed+=k;drawTyped()}
-function check(){const w=S.typed,f=$('#bF');if(!w)return;
- if(S.bug.includes(w.toLowerCase())){f.textContent='Already found!';f.style.color='#ffd60a'}
- else if(OK.includes(w)){S.bug.push(w.toLowerCase());S.lvl++;f.textContent='+'+w.length*2+' · Level up!';f.style.color='#30d158';drawBug()}
- else{f.textContent='Hmm, does that fit the picture?';f.style.color='#ff6961'}
- S.typed='';drawTyped();setTimeout(()=>f.textContent='',1800)}
+/* ---------- app windows: the App Store page, with real screenshots ---------- */
+function shotsOf(s){const st=STORE[s]||{},r=RENDERS[s]||{};
+ const keys=k=>Object.keys(st).filter(x=>x.startsWith(k)).sort((a,b)=>parseInt(a.split('-')[1])-parseInt(b.split('-')[1])).map(x=>st[x]);
+ const real=Object.keys(r).filter(k=>k.startsWith('screen')).map(k=>r[k]);
+ return {phone:[...real.filter(u=>/iphone/.test(u)),...keys('iphone')],pad:[...real.filter(u=>/ipad/.test(u)),...keys('ipad')]}}
+function appHtml(s){
+ const a=byId[s],sh=shotsOf(s);
+ const btn=a.released?`<a class="pri" href="${a.appStoreUrl}" target="_blank" rel="noopener">Get it on the App Store</a>`:'<span>Coming soon</span>';
+ const pics=[...sh.phone.map(u=>`<img src="${u}" alt="${esc(a.name)} on iPhone" loading="lazy">`),...sh.pad.map(u=>`<img src="${u}" alt="${esc(a.name)} on iPad" loading="lazy">`)].join('');
+ const feats=(a.features||[]).slice(0,6).map(([t,d])=>`<div><b>${esc(t)}</b>${esc(d)}</div>`).join('');
+ return `<div class="ah">${icon(s,76)}<div><h2>${esc(a.name)}</h2><p>${esc(a.subtitle)}</p></div></div>
+  ${pics?`<div class="car">${pics}</div>`:''}
+  ${a.released?'':'<p class="soonbig">In testing now. It will be free, with every feature.</p>'}
+  <p class="ap">${esc(a.description||a.summary)}</p>
+  ${feats?`<div class="feat2">${feats}</div>`:''}
+  <div class="btns">${btn}<a href="/${s}/">Details</a>${a.privacyUrl?`<a href="${a.privacyUrl}">Privacy</a>`:''}${a.supportUrl?`<a href="${a.supportUrl}">Support</a>`:''}</div>`}
+const APPW={about:{w:600,h:560,title:'About',html:()=>`<div class="ah">${icon('about',76)}<div><h2>${esc(SITE.name)}</h2><p>${esc(SITE.location)}</p></div></div><p class="ap">${esc(SITE.about)}</p>${SITE.principles.map(([t,d])=>`<div class="grp" style="padding:12px 16px;margin-bottom:8px"><b>${esc(t)}</b><div style="opacity:.7;font-size:14px;margin-top:2px">${esc(d)}</div></div>`).join('')}<div class="btns"><a class="pri" href="${SITE.developerUrl}" target="_blank" rel="noopener">All apps on the App Store</a><a href="/apps/">Website</a><a href="mailto:${SITE.email}">${esc(SITE.email)}</a></div>`}};
+APPS.forEach(a=>APPW[a.slug]={w:a.released?760:600,h:a.released?720:520,html:()=>appHtml(a.slug)});
 
 let Z=40;const wins={};
 const topWin=()=>Object.values(wins).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];
@@ -502,14 +452,12 @@ function open(id,from){
  const A=APPW[id];if(!A)return;unlock();
  if(wins[id]){focus(wins[id]);return}
  const w=document.createElement('section');w.className='win';w.setAttribute('role','dialog');w.setAttribute('aria-label',(byId[id]||{}).name||A.title);
- const SW=MODE==='ipad'?1376:402,SH=SCR.offsetHeight;
- let W,H,X,Y;
+ const SW=MODE==='ipad'?1376:402,SH=SCR.offsetHeight;let W,H,X,Y;
  if(MODE==='ipad'){const n=Object.keys(wins).length;W=A.w;H=Math.min(A.h,SH-170);X=(SW-W)/2+n*36-36;Y=Math.max(50,(SH-H)/2-50+n*30)}else{W=SW;H=SH;X=0;Y=0}
  Object.assign(w.style,{left:X+'px',top:Y+'px',width:W+'px',height:H+'px'});
- w.innerHTML=`<div class="wbar"><div class="lights"><button class="c" aria-label="Close"></button><button class="m" aria-label="Minimize"></button><button class="f" aria-label="Fill screen"></button></div><div class="tt">${(byId[id]||{}).name||A.title}</div></div><div class="wbody">${A.html()}</div><div class="hbar" role="button" aria-label="Close"></div><div class="grip" aria-hidden="true"></div>`;
- $('#wins').appendChild(w);wins[id]=w;focus(w);A.init&&A.init();tick();markDock();
- if(from){const s=rectIn(from.querySelector('.ic')||from);
-  const tx=s.x+s.w/2-(X+W/2),ty=s.y+s.h/2-(Y+H/2);
+ w.innerHTML=`<div class="wbar"><div class="lights"><button class="c" aria-label="Close"></button><button class="m" aria-label="Minimize"></button><button class="f" aria-label="Fill screen"></button></div><div class="tt">${esc((byId[id]||{}).name||A.title)}</div></div><div class="wbody">${A.html()}</div><div class="hbar" role="button" aria-label="Close"></div><div class="grip" aria-hidden="true"></div>`;
+ $('#wins').appendChild(w);wins[id]=w;focus(w);markDock();
+ if(from){const s=rectIn(from.querySelector('.ic')||from);const tx=s.x+s.w/2-(X+W/2),ty=s.y+s.h/2-(Y+H/2);
   w.animate([{transform:`translate(${tx}px,${ty}px) scale(${s.w/W},${s.h/H})`,borderRadius:'60px',opacity:.4},{transform:'none',borderRadius:MODE==='ipad'?'26px':'0px',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1)'})}
  w.addEventListener('pointerdown',()=>focus(w));
  w.querySelector('.c').onclick=()=>close(id);w.querySelector('.m').onclick=()=>close(id);w.querySelector('.hbar').onclick=()=>close(id);
@@ -530,24 +478,14 @@ function drag(h,w,size){h.addEventListener('pointerdown',e=>{if(MODE!=='ipad'||e
   else{w.style.left=Math.min(1376-120,Math.max(-W+160,l+dx))+'px';w.style.top=Math.min(SCR.offsetHeight-80,Math.max(30,t+dy))+'px'}};
  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up)};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up)})}
 
-/* ---------- input ---------- */
-document.addEventListener('click',e=>{
- const act=e.target.closest('[data-act]');if(act){e.preventDefault();e.stopPropagation();const k=act.dataset.act;
-  if(k==='p10')addReps(10);if(k==='p1')addReps(1);if(k==='did'){S.tStep++;S.tStart=Date.now();tick()}return}
- const li=e.target.closest('#wSL li');if(li){e.preventDefault();S.checked[li.dataset.item]=!S.checked[li.dataset.item];renderStw();return}
- const o=e.target.closest('[data-open]');
- if(o&&SCR.contains(o)){if(e.metaKey||e.ctrlKey)return;e.preventDefault();open(o.dataset.open,o)}
-});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');
+ if(o&&SCR.contains(o)){if(e.metaKey||e.ctrlKey)return;e.preventDefault();open(o.dataset.open,o)}});
 document.addEventListener('keydown',e=>{
  if(SCR.classList.contains('locked')&&[' ','Enter','ArrowUp'].includes(e.key)&&e.target===document.body){e.preventDefault();unlock();return}
- const t=topWin();if(!t)return;
- if(e.key==='Escape'){const id=Object.keys(wins).find(k=>wins[k]===t);close(id);return}
- if(wins.spellbug===t&&!e.target.closest('input')){if(/^[a-z]$/i.test(e.key))key(e.key.toUpperCase());else if(e.key==='Backspace')key('DEL');else if(e.key==='Enter')key('GO')}
-});
+ const t=topWin();if(t&&e.key==='Escape'){close(Object.keys(wins).find(k=>wins[k]===t))}});
 document.getElementById('yr').textContent=new Date().getFullYear();
-
-fit();setInterval(tick,1000);setInterval(spellDemo,420);
-const h=location.hash.slice(1);if(APPW[h]&&h!=='about'){unlock();setTimeout(()=>open(h),300)}else if(h==='about'){unlock();setTimeout(()=>open('about'),300)}
+fit();tick();setInterval(tick,1000);
+const h=location.hash.slice(1);if(APPW[h]){unlock();setTimeout(()=>open(h),300)}
 }
 </script>
 </body>

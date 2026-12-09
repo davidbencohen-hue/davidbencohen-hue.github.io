@@ -30,6 +30,15 @@ if not SITE.get("indexNowKey"):
 outputs = {}  # repo path -> text
 
 
+def store(slug):
+    """Real App Store screenshots saved weekly by the App Store watch workflow (store/<slug>/)."""
+    d = os.path.join(ROOT, "store", slug)
+    if not os.path.isdir(d):
+        return {}
+    key = lambda f: (f.split("-")[0], int(f.split("-")[1].split(".")[0]))
+    return {f.rsplit(".", 1)[0]: f"/store/{slug}/{f}" for f in sorted((x for x in os.listdir(d) if x.endswith(".jpg")), key=key)}
+
+
 def renders(slug):
     """Real pictures made from the app's own code by the Mac render agent (renders/<slug>/), if any."""
     d = os.path.join(ROOT, "renders", slug)
@@ -228,6 +237,9 @@ def app_page(a):
         shots = '<section class="band"><div class="wrap"><div class="shots">' + "".join(
             f'<img src="{v}" alt="{e(a["name"])} {e(k.replace("-", " "))}" loading="lazy" class="{"screen" if k.startswith("screen") else "widget"}">' for k, v in real) + \
             '</div><p class="small">Drawn by the app itself from its current code.</p></div></section>'
+    if not shots and store(a["slug"]):
+        shots = '<section class="band"><div class="wrap"><div class="shots">' + "".join(
+            f'<img src="{v}" alt="{e(a["name"])} on {"iPad" if k.startswith("ipad") else "iPhone"}" loading="lazy">' for k, v in store(a["slug"]).items()) + "</div></div></section>"
     sd = os.path.join(ROOT, a["slug"], "shots")
     if os.path.isdir(sd):
         imgs = sorted(f for f in os.listdir(sd) if f.endswith(".png"))
@@ -295,8 +307,15 @@ def home_page():
 {ld_tags(home_ld())}"""
     pub = [{k: a.get(k) for k in ("slug", "name", "storeName", "subtitle", "summary", "released", "appStoreUrl", "icon", "privacyUrl", "supportUrl", "devices", "features", "description")} for a in APPS]
     return (tpl.replace("<!--HEAD-->", headx)
-               .replace("/*APPDATA*/", "window.RENDERS=" + json.dumps({a["slug"]: renders(a["slug"]) for a in APPS}) + ";window.APPS=" + json.dumps(pub, ensure_ascii=False) + ";window.SITE=" + json.dumps({k: SITE[k] for k in ("name", "about", "email", "developerUrl", "principles", "location")}, ensure_ascii=False) + ";")
+               .replace("/*APPDATA*/", "window.STORE=" + json.dumps({a["slug"]: store(a["slug"]) for a in APPS}) + ";window.RENDERS=" + json.dumps({a["slug"]: renders(a["slug"]) for a in APPS}) + ";window.APPS=" + json.dumps(pub, ensure_ascii=False) + ";window.SITE=" + json.dumps({k: SITE[k] for k in ("name", "about", "email", "developerUrl", "principles", "location")}, ensure_ascii=False) + ";")
                .replace("<!--BEACON-->", beacon()))
+
+
+def shotrow(a):
+    st = [v for k, v in store(a["slug"]).items() if k.startswith("iphone")]
+    if not st:
+        return ""
+    return '<div class="shots" style="margin-top:16px">' + "".join(f'<img src="{v}" alt="{e(a["name"])} screenshot" loading="lazy" style="height:340px">' for v in st) + "</div>"
 
 
 def apps_page():
@@ -306,14 +325,14 @@ def apps_page():
         status = f'<a class="cta" href="{a["appStoreUrl"]}">App Store</a>' if a.get("released") else '<span class="small">Coming soon</span>'
         cards += f'''<div class="feat"><a href="/{a["slug"]}/" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit">
 <img src="{a["icon"]}" alt="" width="64" height="64" style="border-radius:15px"><span><h3 style="margin:0">{e(a["name"])}</h3><span class="small">{e(tag)}</span></span></a>
-<p style="margin:12px 0">{e(a["summary"])}</p>{status}</div>'''
+<p style="margin:12px 0">{e(a["summary"])}</p>{status}{shotrow(a)}</div>'''
     principles = "".join(f"<li><b>{e(t)}.</b> {e(d)}</li>" for t, d in SITE["principles"])
     return head(f"All apps by {SITE['name']}", SITE["summary"], BASE + "/apps/", "/index.md", "/llms.txt", absu("/icons/tilday.png")) + f"""
 <body>
 <header class="top"><div class="wrap"><a class="home" href="/">{e(SITE['name'])}</a><nav><a href="/">Home Screen</a><a href="mailto:{SITE['email']}">Contact</a></nav></div></header>
 <main>
 <section class="hero" style="padding-bottom:32px"><div class="wrap"><h1>Apps</h1><p class="lede">{e(SITE['summary'])}</p></div></section>
-<section class="band"><div class="wrap"><div class="feats">{cards}</div></div></section>
+<section class="band"><div class="wrap"><div style="display:flex;flex-direction:column;gap:22px">{cards}</div></div></section>
 <section class="band"><div class="wrap narrow"><h2>About</h2><p>{e(SITE['about'])}</p><ul>{principles}</ul>
 <p><a href="{SITE['developerUrl']}">All apps on the App Store</a> · <a href="mailto:{SITE['email']}">{SITE['email']}</a></p></div></section>
 </main>
