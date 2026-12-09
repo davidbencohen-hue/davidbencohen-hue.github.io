@@ -341,6 +341,20 @@ def build():
         open(os.path.join(ROOT, "sitemap.xml"), "w").write(smtxt)
         changed.append(BASE + "/sitemap.xml")
 
+    # Analytics snippet on hand-written pages too (privacy, support...). Never on verification files.
+    if beacon():
+        for dp, dn, fn in os.walk(ROOT):
+            dn[:] = [d for d in dn if not d.startswith(".") and d not in ("templates", "scripts", "data", "node_modules")]
+            for f in fn:
+                if not f.endswith(".html") or f.startswith("google"):
+                    continue
+                fp = os.path.join(dp, f)
+                t = open(fp, encoding="utf-8").read()
+                if "cloudflareinsights" in t or "</body>" not in t:
+                    continue
+                open(fp, "w", encoding="utf-8").write(t.replace("</body>", beacon() + "\n</body>", 1))
+                print("  analytics added:", os.path.relpath(fp, ROOT))
+
     json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
     # Only real pages are worth an IndexNow ping
     ping = [u for u in changed if not u.endswith((".txt", ".json")) or u.endswith("llms.txt")]

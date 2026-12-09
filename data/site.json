@@ -28,7 +28,7 @@
       ]
     ],
     "allowAiTraining": true,
-    "cloudflareBeaconToken": "",
+    "cloudflareBeaconToken": "38924d65308e47b591831f281bf9f5a7",
     "indexNowKey": "b46a6622d3fd82a6668330aae87c6d13"
   },
   "apps": [
