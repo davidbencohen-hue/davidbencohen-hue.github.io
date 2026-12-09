@@ -33,6 +33,28 @@ for tid, x in live.items():
 for tid, a in known.items():
     if a.get("released") and tid not in live:
         report.append(f"- **{a['name']}** no longer appears on the App Store developer page.")
+# Real screenshots from each live listing, kept in store/<slug>/ (replaced whenever the listing changes).
+import os, urllib.request as ur
+for tid, x in live.items():
+    a = known.get(tid)
+    if not a:
+        continue
+    d = os.path.join("store", a["slug"]); os.makedirs(d, exist_ok=True)
+    want = [("iphone", u) for u in x.get("screenshotUrls", [])[:6]] + [("ipad", u) for u in x.get("ipadScreenshotUrls", [])[:4]]
+    names = []
+    for i, (kind, url) in enumerate(want):
+        n = sum(1 for k, _ in want[:i] if k == kind) + 1
+        name = f"{kind}-{n}.jpg"; names.append(name)
+        big = url.rsplit("/", 1)[0] + ("/600x0w.jpg" if kind == "iphone" else "/1000x0w.jpg")
+        try:
+            ur.urlretrieve(big, os.path.join(d, name))
+        except Exception as err:
+            print("screenshot failed", a["slug"], name, err)
+    for f in os.listdir(d):
+        if f not in names:
+            os.remove(os.path.join(d, f))
+    print(a["slug"], "screenshots:", len(names))
+
 json.dump(snap, open("data/appstore-snapshot.json", "w"), indent=1, sort_keys=True)
 open("appstore-report.md", "w").write("\n".join(report))
 print("\n".join(report) or "No App Store changes.")

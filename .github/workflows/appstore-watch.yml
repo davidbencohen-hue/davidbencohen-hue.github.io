@@ -17,8 +17,8 @@ jobs:
         run: |
           git config user.name "discovery-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/appstore-snapshot.json
-          git diff --cached --quiet || (git commit -m "App Store snapshot" && git push)
+          git add data/appstore-snapshot.json store
+          git diff --cached --quiet || (git commit -m "App Store snapshot and screenshots" && git push)
       - name: Open an issue when something changed
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
