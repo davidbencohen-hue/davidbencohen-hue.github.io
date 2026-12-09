@@ -1,10 +1,14 @@
 {
  "https://davidbencohen.com/": {
-  "hash": "da00fda1d4b5c80b",
+  "hash": "0011a887c5aebbda",
   "lastmod": "2026-12-09"
  },
  "https://davidbencohen.com/apps.json": {
   "hash": "cd5828737072ad92",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/apps/": {
+  "hash": "1c1bb374d351f7d5",
   "lastmod": "2026-12-09"
  },
  "https://davidbencohen.com/b46a6622d3fd82a6668330aae87c6d13.txt": {

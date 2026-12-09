@@ -299,6 +299,29 @@ def home_page():
                .replace("<!--BEACON-->", beacon()))
 
 
+def apps_page():
+    cards = ""
+    for a in APPS:
+        tag = a.get("subtitle", "")
+        status = f'<a class="cta" href="{a["appStoreUrl"]}">App Store</a>' if a.get("released") else '<span class="small">Coming soon</span>'
+        cards += f'''<div class="feat"><a href="/{a["slug"]}/" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit">
+<img src="{a["icon"]}" alt="" width="64" height="64" style="border-radius:15px"><span><h3 style="margin:0">{e(a["name"])}</h3><span class="small">{e(tag)}</span></span></a>
+<p style="margin:12px 0">{e(a["summary"])}</p>{status}</div>'''
+    principles = "".join(f"<li><b>{e(t)}.</b> {e(d)}</li>" for t, d in SITE["principles"])
+    return head(f"All apps by {SITE['name']}", SITE["summary"], BASE + "/apps/", "/index.md", "/llms.txt", absu("/icons/tilday.png")) + f"""
+<body>
+<header class="top"><div class="wrap"><a class="home" href="/">{e(SITE['name'])}</a><nav><a href="/">Home Screen</a><a href="mailto:{SITE['email']}">Contact</a></nav></div></header>
+<main>
+<section class="hero" style="padding-bottom:32px"><div class="wrap"><h1>Apps</h1><p class="lede">{e(SITE['summary'])}</p></div></section>
+<section class="band"><div class="wrap"><div class="feats">{cards}</div></div></section>
+<section class="band"><div class="wrap narrow"><h2>About</h2><p>{e(SITE['about'])}</p><ul>{principles}</ul>
+<p><a href="{SITE['developerUrl']}">All apps on the App Store</a> · <a href="mailto:{SITE['email']}">{SITE['email']}</a></p></div></section>
+</main>
+{beacon()}
+</body></html>
+"""
+
+
 # ---------- robots / sitemap ----------
 SEARCH_BOTS = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
                "Googlebot", "Bingbot", "Applebot", "DuckDuckBot"]
@@ -328,6 +351,7 @@ def build():
             out(f"{a['slug']}/index.md", soon_md(a))
     out("index.html", home_page())
     out("index.md", home_markdown())
+    out("apps/index.html", apps_page())
     out("llms.txt", root_llms())
     out("llms-full.txt", llms_full())
     out("robots.txt", robots())
@@ -351,7 +375,7 @@ def build():
             changed.append(url)
 
     # sitemap: home, released app pages and their policy pages
-    urls = [BASE + "/"] + [app_url(a) for a in RELEASED] + [absu(a[k]) for a in RELEASED for k in ("privacyUrl", "supportUrl")]
+    urls = [BASE + "/", BASE + "/apps/"] + [app_url(a) for a in RELEASED] + [absu(a[k]) for a in RELEASED for k in ("privacyUrl", "supportUrl")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         lm = state.get(u, {}).get("lastmod", TODAY)

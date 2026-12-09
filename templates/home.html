@@ -71,7 +71,7 @@ a{color:inherit}
 .glyph svg{width:56%;height:56%}
 .g-about{background:linear-gradient(170deg,#6a69ef,#3634b3)}
 .g-mail{background:linear-gradient(170deg,#5cbcff,#1575ea)}
-.g-web{background:linear-gradient(170deg,#ffffff,#dfe3ea)}
+.g-web{background:linear-gradient(170deg,#ffffff,#e4e7ee)}
 .dots{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:9px;padding:6px 10px;border-radius:12px;z-index:5}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}
 .dots i.on{background:#fff}
@@ -80,6 +80,7 @@ a{color:inherit}
 .iphone .dock{bottom:12px;height:88px;padding:0 15px;gap:21px;border-radius:36px}
 .dock .sep{width:1px;height:58px;background:rgba(255,255,255,.3)}
 .dock a{position:relative;display:block}
+.ipad .dock{gap:14px}
 .dock a.run::after{content:"";position:absolute;bottom:-8px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(255,255,255,.85)}
 
 /* Widgets */
@@ -246,6 +247,9 @@ a{color:inherit}
 #apS li{display:flex;justify-content:space-between;gap:14px;opacity:.55}#apS li.on{opacity:1;font-weight:700}#apS li.dn{opacity:.35;text-decoration:line-through}
 .scrollcue{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.02em}
 .iphone .scrollcue{display:none}
+html:has(body.iphone),body.iphone{overflow:hidden;height:100%;overscroll-behavior:none}
+body.iphone .below{display:none}
+body.iphone #stage{position:fixed;inset:0;height:auto}
 </style>
 </head>
 <body>
@@ -310,15 +314,16 @@ const ROUT=[['👕','Get dressed',2],['🥣','Breakfast',3],['🪥','Brush teeth
 
 /* ---------- icons ---------- */
 const GLYPH={about:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.2-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg>',
+ web:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1a8cff"/><circle cx="12" cy="12" r="8.6" fill="none" stroke="#fff" stroke-width=".6" stroke-dasharray="0.5 1.6"/><path d="M15.8 8.2 10.6 10.6 8.2 15.8l5.2-2.4Z" fill="#ff3b30"/><path d="M8.2 15.8 10.6 10.6l2.8 2.8Z" fill="#fff"/></svg>',
  contact:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>'};
 function icon(slug,size){
  const a=byId[slug];
  if(a)return `<span class="ic" style="width:${size}px;height:${size}px"><img src="${a.icon}" alt=""></span>`;
- return `<span class="ic glyph g-${slug==='contact'?'mail':'about'}" style="width:${size}px;height:${size}px">${GLYPH[slug]}</span>`;
+ return `<span class="ic glyph g-${slug==='contact'?'mail':slug==='web'?'web':'about'}" style="width:${size}px;height:${size}px">${GLYPH[slug]}</span>`;
 }
-const LABEL={about:'About',contact:'Contact'};
-const href=s=>byId[s]?('/'+s+'/'):s==='contact'?'mailto:'+SITE.email:'/#about';
-function appEl(slug,size){return `<a class="app" href="${href(slug)}" data-open="${slug}">${icon(slug,size)}<span>${byId[slug]?byId[slug].name:LABEL[slug]}</span></a>`}
+const LABEL={about:'About',contact:'Contact',web:'Website'};
+const href=s=>byId[s]?('/'+s+'/'):s==='contact'?'mailto:'+SITE.email:s==='web'?'/apps/':'/#about';
+function appEl(slug,size){return `<a class="app" href="${href(slug)}"${slug==='web'?'':` data-open="${slug}"`}>${icon(slug,size)}<span>${byId[slug]?byId[slug].name:LABEL[slug]}</span></a>`}
 
 /* ---------- widgets ---------- */
 const REAL=(slug,key)=>((window.RENDERS||{})[slug]||{})[key];
@@ -343,16 +348,17 @@ const IPAD={w:1376,h:1032,cell:120,x0:88,y0:62,icon:84,
   ['a','headsup',8,2],['a','spellbug',9,2],['a','about',8,3],['a','contact',9,3],
   ['w','steward',0,4,4,2],['w','spellbug',4,4,2,2]
  ]],
- dock:['tilday','steward','tock','pacebar','headsup','spellbug','|','about','contact'],dockIcon:70};
+ dock:['tilday','steward','tock','pacebar','headsup','spellbug','|','about','contact','web'],dockIcon:70};
 // iPhone 17 Pro: 402 wide. 4 columns of ~88.5pt.
 const IPH={w:402,cell:88.5,x0:24,y0:70,icon:64,
  pages:[[
   ['w','about',0,0,4,2],['w','tilday',0,2,2,2],['w','pacebar',2,2,2,2],
-  ['a','headsup',0,4],['a','spellbug',1,4],['a','about',2,4],['a','contact',3,4]
+  ['a','headsup',0,4],['a','spellbug',1,4],['a','about',2,4],['a','contact',3,4],
+  ['a','pacebar',0,5]
  ],[
   ['w','tock',0,0,4,2],['w','headsup',0,2,4,2],['w','steward',0,4,4,2]
  ]],
- dock:['tilday','steward','tock','pacebar'],dockIcon:64};
+ dock:['tilday','steward','tock','web'],dockIcon:64};
 
 function buildHome(){
  const L=MODE==='ipad'?IPAD:IPH,g=MODE==='ipad'?28:22;
@@ -370,7 +376,7 @@ function buildHome(){
  $('#dots').innerHTML=L.pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
  $('#dots').style.display=L.pages.length>1?'flex':'none';
  const dk=MODE==='ipad'?'bottom:126px':'bottom:110px';$('#dots').setAttribute('style',$('#dots').getAttribute('style')+';'+dk);
- $('#dock').innerHTML=L.dock.map(s=>s==='|'?'<span class="sep"></span>':`<a href="${href(s)}" data-open="${s}" title="${byId[s]?byId[s].name:LABEL[s]}">${icon(s,L.dockIcon)}</a>`).join('');
+ $('#dock').innerHTML=L.dock.map(s=>s==='|'?'<span class="sep"></span>':`<a href="${href(s)}"${s==='web'?'':` data-open="${s}"`} title="${byId[s]?byId[s].name:LABEL[s]}">${icon(s,L.dockIcon)}</a>`).join('');
  pages.onscroll=()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);$$('#dots i').forEach((d,j)=>d.classList.toggle('on',i===j))};
  $('#wBC')&&($('#wBC').innerHTML=creature(S.lvl));renderStw();tick();markDock();
 }
