@@ -85,6 +85,7 @@ a{color:inherit}
 /* Widgets */
 .wd{border-radius:22px;overflow:hidden;color:#fff;display:flex;flex-direction:column;text-decoration:none;position:relative;transition:transform .2s}
 .wd:active{transform:scale(.97)}
+.wd.real{background:none;padding:0}.wd.real img{width:100%;height:100%;object-fit:contain;display:block;border-radius:22px}
 .wl{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:12.5px;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.35)}
 .wl{display:none}
 /* About (clear glass) */
@@ -320,13 +321,15 @@ const href=s=>byId[s]?('/'+s+'/'):s==='contact'?'mailto:'+SITE.email:'/#about';
 function appEl(slug,size){return `<a class="app" href="${href(slug)}" data-open="${slug}">${icon(slug,size)}<span>${byId[slug]?byId[slug].name:LABEL[slug]}</span></a>`}
 
 /* ---------- widgets ---------- */
+const REAL=(slug,key)=>((window.RENDERS||{})[slug]||{})[key];
+const realWd=(slug,key,href,label)=>`<a class="wd real" href="${href}" data-open="${slug}"><img src="${REAL(slug,key)}" alt="${label}"></a>`;
 const W={
  about:()=>`<a class="wd glass w-about" href="/#about" data-open="about"><div class="k"><span>${SITE.name}</span><span>${SITE.location}</span></div><h1>Small apps for everyday life.</h1><p>Free, private apps for iPhone, iPad and Mac. Everything here is live. Tap anything.</p></a>`,
- tilday:()=>`<a class="wd w-til" href="/tilday/" data-open="tilday"><div class="t">New Year's Day</div><div class="n" id="wTD">23</div><div class="d">days</div><span class="wl">Tilday</span></a>`,
- pacebar:()=>`<a class="wd w-pace" href="/pacebar/" data-open="pacebar"><div class="h"><span>Squats</span><em id="wPS">On pace</em></div><div class="gauge"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10" stroke-dasharray="193 258" transform="rotate(135 50 50)" stroke-linecap="round"/><circle id="wPR" cx="50" cy="50" r="41" fill="none" stroke="#ff8a3d" stroke-width="10" stroke-dasharray="0 258" transform="rotate(135 50 50)" stroke-linecap="round" style="transition:stroke-dasharray .5s"/></svg><div class="v"><b id="wPN">84</b><small>of 130</small></div></div><button data-act="p10">+10</button><span class="wl">Pacebar</span></a>`,
+ tilday:()=>REAL('tilday','widget-small')?realWd('tilday','widget-small',byId.tilday?'/tilday/':'#','Tilday widget'):`<a class="wd w-til" href="/tilday/" data-open="tilday"><div class="t">New Year's Day</div><div class="n" id="wTD">23</div><div class="d">days</div><span class="wl">Tilday</span></a>`,
+ pacebar:()=>REAL('pacebar','widget-small')?realWd('pacebar','widget-small',byId.pacebar?'/pacebar/':'#','Pacebar widget'):`<a class="wd w-pace" href="/pacebar/" data-open="pacebar"><div class="h"><span>Squats</span><em id="wPS">On pace</em></div><div class="gauge"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10" stroke-dasharray="193 258" transform="rotate(135 50 50)" stroke-linecap="round"/><circle id="wPR" cx="50" cy="50" r="41" fill="none" stroke="#ff8a3d" stroke-width="10" stroke-dasharray="0 258" transform="rotate(135 50 50)" stroke-linecap="round" style="transition:stroke-dasharray .5s"/></svg><div class="v"><b id="wPN">84</b><small>of 130</small></div></div><button data-act="p10">+10</button><span class="wl">Pacebar</span></a>`,
  tock:()=>`<a class="wd w-tock" href="/tock/" data-open="tock"><div class="l"><div class="k">Morning</div><div class="now" id="wTN"></div><div class="left" id="wTL"></div><div class="bl" id="wTB"></div></div><ol id="wTS"></ol><span class="wl">Tock</span></a>`,
- headsup:()=>`<a class="wd w-hu" href="/headsup/" data-open="headsup"><div class="k"><span>Today</span><span id="wHD"></span></div><div id="wHE" style="display:flex;flex-direction:column;gap:9px"></div><span class="wl">Heads Up</span></a>`,
- steward:()=>`<a class="wd w-stw" href="/steward/" data-open="steward"><div class="k"><img src="/icons/steward.png" alt="" style="width:20px;height:20px;border-radius:5px">Costco<span id="wSN"></span></div><ul id="wSL"></ul><span class="wl">Steward</span></a>`,
+ headsup:()=>REAL('headsup','widget-medium')?realWd('headsup','widget-medium',byId.headsup?'/headsup/':'#','Heads Up widget'):`<a class="wd w-hu" href="/headsup/" data-open="headsup"><div class="k"><span>Today</span><span id="wHD"></span></div><div id="wHE" style="display:flex;flex-direction:column;gap:9px"></div><span class="wl">Heads Up</span></a>`,
+ steward:()=>REAL('steward','widget-medium')?realWd('steward','widget-medium',byId.steward?'/steward/':'#','Steward widget'):`<a class="wd w-stw" href="/steward/" data-open="steward"><div class="k"><img src="/icons/steward.png" alt="" style="width:20px;height:20px;border-radius:5px">Costco<span id="wSN"></span></div><ul id="wSL"></ul><span class="wl">Steward</span></a>`,
  spellbug:()=>`<a class="wd w-bug" href="#" data-open="spellbug"><div class="h"><span>Spellbug</span><span id="wBL">Level 7</span></div><div class="st"><svg class="creature" id="wBC" width="86" height="76" viewBox="0 0 86 76" aria-hidden="true"></svg></div><div class="tiles" id="wBT"></div><span class="wl">Spellbug</span></a>`
 };
 
@@ -447,7 +450,7 @@ function tick(){
 /* ---------- app windows ---------- */
 const nd=(m,d)=>{const n=new Date();let t=new Date(n.getFullYear(),m,d);if(t<n)t=new Date(n.getFullYear()+1,m,d);return t};
 const links=a=>{const r=a.released;return `<div class="btns">${r?`<a class="pri" href="${a.appStoreUrl}" target="_blank" rel="noopener">App Store</a>`:'<span>Coming soon</span>'}<a href="/${a.slug}/">Details</a>${a.privacyUrl?`<a href="${a.privacyUrl}">Privacy</a>`:''}${a.supportUrl?`<a href="${a.supportUrl}">Support</a>`:''}</div>`};
-const hdr=s=>{const a=byId[s];return `<div class="ah">${icon(s,76)}<div><h2>${a.name}</h2><p>${a.subtitle}${a.released?'':' · Coming soon'}</p></div></div>`};
+const hdr=s=>{const a=byId[s];const r=(window.RENDERS||{})[s]||{};const pics=Object.keys(r).filter(k=>k.startsWith('screen')).map(k=>`<img src="${r[k]}" alt="${a.name} screenshot" style="height:420px;border-radius:24px;flex:none">`).join('');return (pics?`<div style="display:flex;gap:12px;overflow-x:auto;margin:6px 0 16px">${pics}</div>`:'')+`<div class="ah">${icon(s,76)}<div><h2>${a.name}</h2><p>${a.subtitle}${a.released?'':' · Coming soon'}</p></div></div>`};
 const APPW={
  tilday:{w:700,h:640,html:()=>`${hdr('tilday')}<p class="ap">${byId.tilday.description}</p><div class="cards" id="tilCards">${[["New Year's Day",ny(),'#1b8b83'],["Valentine's Day",nd(1,14),'#b0306a'],['First day of summer',nd(5,20),'#e2622b'],['Halloween',nd(9,31),'#5b3fb5']].map(([l,t,c])=>`<div class="cd" data-t="${+t}" style="background:linear-gradient(160deg,${c},#111)"><b>${l}</b><div><div class="n">0</div><div class="s"></div></div></div>`).join('')}</div>${links(byId.tilday)}`},
  steward:{w:720,h:640,html:()=>`${hdr('steward')}<p class="ap">Say it once and Steward files it. Try it:</p><form class="inp" id="sF"><input id="sI" placeholder="Milk from Target and soccer Saturday at 9" aria-label="Tell Steward anything"><button>Add</button></form><div class="lists" id="sL"></div><p class="note">This web demo is a simple imitation. The real app reads notes with Apple's on-device intelligence, on your iPhone.</p>${links(byId.steward)}`,

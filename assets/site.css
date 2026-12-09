@@ -33,6 +33,8 @@ details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{font-weight:600;cursor:pointer;font-size:18px}
 details p{margin:10px 0 0;color:var(--muted)}
 .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.shots img.widget{height:auto;width:358px;max-width:80vw;align-self:center;border:0;border-radius:24px}
+.shots{align-items:center}
 .shots img{height:520px;max-height:70vh;width:auto;border-radius:28px;scroll-snap-align:start;border:1px solid var(--line)}
 .foot{padding:48px 0 64px;border-top:1px solid var(--line);background:var(--alt)}
 .more{font-weight:600;margin:0 0 14px}

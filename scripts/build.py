@@ -30,6 +30,20 @@ if not SITE.get("indexNowKey"):
 outputs = {}  # repo path -> text
 
 
+def renders(slug):
+    """Real pictures made from the app's own code by the Mac render agent (renders/<slug>/), if any."""
+    d = os.path.join(ROOT, "renders", slug)
+    if not os.path.isdir(d):
+        return {}
+    files = sorted(os.listdir(d))
+    out = {f.rsplit(".", 1)[0]: f"/renders/{slug}/{f}" for f in files if f.endswith((".png", ".jpg"))}
+    try:
+        out["_source"] = json.load(open(os.path.join(d, "source.json")))
+    except Exception:
+        pass
+    return out
+
+
 def out(path, text):
     outputs[path] = text
 
@@ -207,10 +221,17 @@ def app_page(a):
 <tr><th>Developer</th><td>{e(SITE['name'])}, {e(SITE['location'])}</td></tr></table>"""
     faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in a["faqs"])
     shots = ""
+    r = renders(a["slug"])
+    real = [(k, v) for k, v in r.items() if not k.startswith("_") and (k.startswith("screen") or k.startswith("widget") or k.startswith("card"))]
+    if real:
+        real.sort(key=lambda kv: (0 if kv[0].startswith("screen") else 1, kv[0]))
+        shots = '<section class="band"><div class="wrap"><div class="shots">' + "".join(
+            f'<img src="{v}" alt="{e(a["name"])} {e(k.replace("-", " "))}" loading="lazy" class="{"screen" if k.startswith("screen") else "widget"}">' for k, v in real) + \
+            '</div><p class="small">Drawn by the app itself from its current code.</p></div></section>'
     sd = os.path.join(ROOT, a["slug"], "shots")
     if os.path.isdir(sd):
         imgs = sorted(f for f in os.listdir(sd) if f.endswith(".png"))
-        if imgs:
+        if imgs and not shots:
             shots = '<section class="band"><div class="wrap"><div class="shots">' + "".join(
                 f'<img src="/{a["slug"]}/shots/{f}" alt="{e(a["name"])} screenshot {i+1}" loading="lazy">' for i, f in enumerate(imgs)) + "</div></div></section>"
     return head(title, a["summary"], url, f"/{a['slug']}/index.md", f"/{a['slug']}/llms.txt", absu(a["icon"]), extra) + f"""
@@ -274,7 +295,7 @@ def home_page():
 {ld_tags(home_ld())}"""
     pub = [{k: a.get(k) for k in ("slug", "name", "storeName", "subtitle", "summary", "released", "appStoreUrl", "icon", "privacyUrl", "supportUrl", "devices", "features", "description")} for a in APPS]
     return (tpl.replace("<!--HEAD-->", headx)
-               .replace("/*APPDATA*/", "window.APPS=" + json.dumps(pub, ensure_ascii=False) + ";window.SITE=" + json.dumps({k: SITE[k] for k in ("name", "about", "email", "developerUrl", "principles", "location")}, ensure_ascii=False) + ";")
+               .replace("/*APPDATA*/", "window.RENDERS=" + json.dumps({a["slug"]: renders(a["slug"]) for a in APPS}) + ";window.APPS=" + json.dumps(pub, ensure_ascii=False) + ";window.SITE=" + json.dumps({k: SITE[k] for k in ("name", "about", "email", "developerUrl", "principles", "location")}, ensure_ascii=False) + ";")
                .replace("<!--BEACON-->", beacon()))
 
 

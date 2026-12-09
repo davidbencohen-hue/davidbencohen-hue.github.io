@@ -3,7 +3,7 @@ name: Build discovery files
 on:
   push:
     branches: [main]
-    paths: ["data/site.json", "scripts/**", "templates/**", "assets/**", "*/shots/**"]
+    paths: ["data/site.json", "scripts/**", "templates/**", "assets/**", "*/shots/**", "renders/**"]
   workflow_dispatch:
 permissions:
   contents: write
