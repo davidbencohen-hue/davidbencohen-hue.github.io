@@ -1,0 +1,319 @@
+{
+  "developer": {
+    "name": "David Cohen",
+    "url": "https://davidbencohen.com",
+    "location": "Dallas, Texas",
+    "email": "davidben13@gmail.com",
+    "developerUrl": "https://apps.apple.com/us/developer/david-cohen/id6838503131"
+  },
+  "apps": [
+    {
+      "slug": "tilday",
+      "name": "Tilday",
+      "storeName": "Tilday: Countdown & Trip Plans",
+      "subtitle": "Vacation planner & widgets",
+      "released": true,
+      "appStoreId": "6838543561",
+      "appStoreUrl": "https://apps.apple.com/us/app/tilday-countdown-trip-plans/id6838543561",
+      "icon": "/icons/tilday.png",
+      "category": "Travel",
+      "schemaCategory": "TravelApplication",
+      "ageRating": "4+",
+      "price": "Free",
+      "inAppPurchases": [
+        "Supporter (Monthly) $0.99",
+        "Supporter (Yearly) $9.99",
+        "Small Tip $0.99",
+        "Medium Tip $2.99",
+        "Large Tip $4.99"
+      ],
+      "pricingNote": "Free with every feature. The in-app purchases are optional tips and an optional supporter subscription; they unlock nothing.",
+      "devices": [
+        "iPhone (iOS 26 or later)",
+        "iPad (iPadOS 26 or later)",
+        "Mac (macOS 26 or later)"
+      ],
+      "operatingSystem": "iOS 26, iPadOS 26, macOS 26",
+      "languages": [
+        "English"
+      ],
+      "privacyLabel": "Data Not Collected",
+      "summary": "Tilday counts down to trips, birthdays and other big days, in the app and in Home Screen widgets. Each trip gets a plan that keeps its flights, stays, rental cars, notes, checklists and photos together.",
+      "description": "Tilday counts the days to whatever you are looking forward to. Every countdown gets a photo, shows up in Home Screen widgets, and can repeat every year for birthdays and anniversaries. A trip also gets a plan: its flights, where you are staying, rental cars, checklists, notes, links and photos in one place. On travel days a Live Activity keeps the trip on your Lock Screen.",
+      "features": [
+        [
+          "Countdowns with photos",
+          "Every countdown gets a photo background. Pick one of your own, search free online photos, or make one with Image Playground."
+        ],
+        [
+          "Home Screen widgets",
+          "Widgets in every size, with many styles to choose from."
+        ],
+        [
+          "Add from your calendar",
+          "Pick events from your calendar to start countdowns. Repeating events such as birthdays and anniversaries keep counting each year."
+        ],
+        [
+          "A plan for each trip",
+          "Keep flights, stays, rental cars, checklists, notes, links and photos with the trip they belong to."
+        ],
+        [
+          "Booking confirmations, read on your device",
+          "Paste or screenshot a booking confirmation and Tilday reads the details on your iPhone or iPad."
+        ],
+        [
+          "Bookings from Gmail (optional)",
+          "Connect Gmail and Tilday finds travel confirmations that match a trip's dates and offers them for you to add. The search and reading happen on your device."
+        ],
+        [
+          "Travel-day Live Activity",
+          "On the day you travel, the trip stays on your Lock Screen."
+        ],
+        [
+          "Share countdowns",
+          "Send a countdown to friends and family with a link."
+        ],
+        [
+          "iCloud sync",
+          "Countdowns sync between your iPhone, iPad and Mac through your own iCloud."
+        ]
+      ],
+      "useCases": [
+        "Counting down to a vacation",
+        "Planning a trip's flights, hotel and rental car in one place",
+        "Remembering birthdays and anniversaries every year",
+        "Showing a countdown to the next big day on the Home Screen"
+      ],
+      "differentiators": [
+        "Free with every feature; tips are optional",
+        "No account, no analytics, no ads; App Store privacy label reads Data Not Collected",
+        "Booking emails and confirmations are read on the device, not on a server",
+        "Native iPhone, iPad and Mac app with widgets and Live Activities"
+      ],
+      "faqs": [
+        [
+          "Is Tilday free?",
+          "Yes. Every feature is free. Optional tips and an optional supporter subscription help fund the app and unlock nothing."
+        ],
+        [
+          "Does Tilday collect my data?",
+          "No. Its App Store privacy label reads Data Not Collected. There is no account and no server; countdowns sync through your own iCloud."
+        ],
+        [
+          "How does Tilday use Gmail?",
+          "Connecting Gmail is optional and uses Google's own sign-in with read-only access. Tilday searches your mailbox on your device for travel confirmations that match a trip's dates. Email text is not kept, the developer never receives your email, and Gmail data is never used for ads, sold or used to train AI models. You can disconnect at any time in the app."
+        ],
+        [
+          "The widget does not show my trip.",
+          "Open Tilday once, then touch and hold the widget, choose Edit Widget and pick the trip."
+        ],
+        [
+          "How do I import trips from my calendar?",
+          "On the trip list, open the menu and choose the calendar import. Allow calendar access when asked."
+        ],
+        [
+          "Which devices does Tilday run on?",
+          "iPhone with iOS 26 or later, iPad with iPadOS 26 or later, and Mac with macOS 26 or later."
+        ]
+      ],
+      "privacyUrl": "/tilday/privacy.html",
+      "supportUrl": "/tilday/support.html"
+    },
+    {
+      "slug": "steward",
+      "name": "Steward",
+      "storeName": "Steward: Family Assistant",
+      "subtitle": "Lists, events & reminders",
+      "released": true,
+      "appStoreId": "6838562754",
+      "appStoreUrl": "https://apps.apple.com/us/app/steward-family-assistant/id6838562754",
+      "icon": "/icons/steward.png",
+      "category": "Productivity",
+      "schemaCategory": "LifestyleApplication",
+      "ageRating": "4+",
+      "price": "Free",
+      "inAppPurchases": [
+        "Supporter Monthly $0.99",
+        "Supporter Yearly $9.99",
+        "Small Tip $0.99",
+        "Medium Tip $2.99",
+        "Large Tip $4.99"
+      ],
+      "pricingNote": "Free with every feature and no ads. The in-app purchases are optional tips and an optional supporter subscription.",
+      "devices": [
+        "iPhone (iOS 26 or later)",
+        "Mac with Apple M1 or later (macOS 26 or later, iPhone app)"
+      ],
+      "operatingSystem": "iOS 26",
+      "languages": [
+        "English"
+      ],
+      "privacyLabel": "Data Not Collected",
+      "summary": "Steward is a private household assistant for iPhone. Say or type what is on your mind and it files each item onto the right store list, the calendar or your reminders.",
+      "description": "Say or type whatever is on your mind and Steward files it. \"Diapers and wipes from Target, call the plumber, and soccer Saturday at 9\" becomes two items on the Target list, a to-do and a calendar event. Steward shows the right list when you arrive at a store or open its app, scans school and sports schedules into events, and compares prices on the things your family buys every week.",
+      "features": [
+        [
+          "Lists that fill themselves",
+          "Name a store and the item lands on that store's list. Don't name one and Steward works out where it belongs."
+        ],
+        [
+          "Events and reminders from plain words",
+          "\"Dentist Tuesday at 2\" goes on your calendar. \"Remind me Friday to buy a gift for Mom\" becomes a reminder."
+        ],
+        [
+          "The right list at the right moment",
+          "Steward shows your Costco list when you arrive at Costco and your Target list when you open the Target app (opening with a store's app needs iOS 27 and the Shortcuts app)."
+        ],
+        [
+          "Scan a schedule",
+          "Photograph a school or sports schedule and Steward finds the events on it."
+        ],
+        [
+          "Family Sharing",
+          "Share lists with your family through iCloud. What one person adds or checks off shows up for the other."
+        ],
+        [
+          "Price comparisons",
+          "See what your regular items cost at H-E-B, Target, Walmart, Amazon and Whole Foods, using the free Steward Price Agent extension for Chrome on your own Mac or PC."
+        ],
+        [
+          "Widgets",
+          "Widgets for each store's list."
+        ],
+        [
+          "You stay in charge",
+          "Anything Steward isn't sure about waits for your OK, and everything can be undone."
+        ]
+      ],
+      "useCases": [
+        "Keeping separate grocery lists for each store",
+        "Turning a quick spoken note into lists, reminders and calendar events",
+        "Sharing a family shopping list with a spouse",
+        "Adding a school or sports schedule to the calendar from a photo",
+        "Comparing grocery prices across stores"
+      ],
+      "differentiators": [
+        "Notes are read with Apple's on-device intelligence on iPhones that support Apple Intelligence, and with built-in rules on other iPhones",
+        "No account, no tracking, no ads; App Store privacy label reads Data Not Collected",
+        "Free with every feature"
+      ],
+      "faqs": [
+        [
+          "Is Steward free?",
+          "Yes. Steward is free with no ads. Optional tips and an optional supporter subscription help fund it."
+        ],
+        [
+          "Does Steward send my notes to a server?",
+          "No. Steward reads your notes with Apple's on-device intelligence. Your notes and voice stay on your iPhone, and its App Store privacy label reads Data Not Collected."
+        ],
+        [
+          "Which iPhones does Steward work on?",
+          "Any iPhone with iOS 26 or later. Reading notes with on-device intelligence needs an iPhone that supports Apple Intelligence; other iPhones use Steward's built-in rules."
+        ],
+        [
+          "How does the price comparison work?",
+          "Install the free Steward Price Agent extension in Chrome on your own Mac or PC. It looks up prices on store websites in your own browser and sends them to your iPhone end-to-end encrypted."
+        ],
+        [
+          "Can my family share lists?",
+          "Yes. Family Sharing uses iCloud sharing in your own iCloud account."
+        ]
+      ],
+      "privacyUrl": "/steward/privacy.html",
+      "supportUrl": "/steward/support.html"
+    },
+    {
+      "slug": "tock",
+      "name": "Tock",
+      "storeName": "Tock: Visual Routine Timer",
+      "subtitle": "See time run out, step by step",
+      "released": true,
+      "appStoreId": "6840830327",
+      "appStoreUrl": "https://apps.apple.com/us/app/tock-visual-routine-timer/id6840830327",
+      "icon": "/icons/tock.png",
+      "category": "Productivity",
+      "schemaCategory": "LifestyleApplication",
+      "ageRating": "4+",
+      "price": "Free",
+      "inAppPurchases": [],
+      "pricingNote": "Free, with no in-app purchases, no account, no ads and no tracking.",
+      "devices": [
+        "iPhone (iOS 15 or later)",
+        "iPad (iPadOS 15 or later)",
+        "Mac with Apple M1 or later (macOS 12 or later, iPad app)"
+      ],
+      "operatingSystem": "iOS 15, iPadOS 15",
+      "languages": [
+        "English"
+      ],
+      "privacyLabel": "Data Not Collected",
+      "summary": "Tock is a visual routine timer for anyone who can't \"feel\" time: kids, people with ADHD, anyone whose mornings run away from them. Each step of a routine becomes a field of blocks that empty as time passes.",
+      "description": "Type or say a routine the way you'd write it on a whiteboard, such as \"dressed 5 minutes, breakfast 15, shoes 3\", and Tock builds the steps. Run it live and time becomes something you can see: blocks that empty one by one, a big \"I did it!\" button for each step, spoken cues, and a Lock Screen Live Activity. Put an iPad on the counter as an always-on routine screen that dims itself outside routine time.",
+      "features": [
+        [
+          "Routines in plain words",
+          "Type or say the steps with how long each takes. If you change your mind mid-sentence, the last thing you said wins."
+        ],
+        [
+          "Time you can see",
+          "Each step shows as blocks of time that empty as it runs, so a minute looks like a minute."
+        ],
+        [
+          "Step by step",
+          "One step at a time with a countdown and a big \"I did it!\" button. Finish early and the time saved fills a play jar."
+        ],
+        [
+          "Flexible steps",
+          "Mark steps that can grow or shrink, so going faster or slower changes the time left for them."
+        ],
+        [
+          "Spoken cues and Live Activities",
+          "Cues such as \"two minutes left\", plus a Live Activity on the Lock Screen."
+        ],
+        [
+          "An always-on iPad screen",
+          "The routine screen stays on and dims itself outside routine time. Old iPads back to iPadOS 15 work well."
+        ],
+        [
+          "iCloud sync",
+          "Routines sync between iPhone and iPad through your own iCloud."
+        ]
+      ],
+      "useCases": [
+        "Helping kids get ready for school on time",
+        "Visual timers for people with ADHD or time blindness",
+        "Bedtime and after-school routines",
+        "Turning an old iPad into a routine display"
+      ],
+      "differentiators": [
+        "Shows time as blocks that empty instead of numbers",
+        "Runs on iPhones and iPads back to iOS 15",
+        "Free, no in-app purchases, no account; App Store privacy label reads Data Not Collected"
+      ],
+      "faqs": [
+        [
+          "Is Tock free?",
+          "Yes. Tock is free with no in-app purchases, no account, no ads and no tracking."
+        ],
+        [
+          "How do I build a routine by voice?",
+          "Tap the microphone and say the steps with how long each takes, like \"dressed 5 minutes, breakfast 15.\" If you change your mind mid-sentence, the last thing you said wins."
+        ],
+        [
+          "How do I keep an iPad on the routine screen?",
+          "Start the routine on the iPad and leave Tock open. The screen stays on and dims itself outside routine time. To lock the iPad to Tock, turn on Guided Access in the Settings app under Accessibility."
+        ],
+        [
+          "My routines are not on my other device.",
+          "Make sure both devices are signed in to the same iCloud account with iCloud Drive turned on, then open Tock on each."
+        ],
+        [
+          "Which devices does Tock run on?",
+          "iPhone and iPad with iOS or iPadOS 15 or later, and Macs with Apple M1 or later."
+        ]
+      ],
+      "privacyUrl": "/tock/privacy.html",
+      "supportUrl": "/tock/support.html"
+    }
+  ]
+}

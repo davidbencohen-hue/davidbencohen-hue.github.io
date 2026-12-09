@@ -1,0 +1,26 @@
+# David Cohen
+
+> Free iPhone, iPad and Mac apps by David Cohen, an independent developer in Dallas, Texas. Every app is free with every feature, collects no data, runs its smart features on the device, and syncs only through the user's own iCloud.
+
+David Cohen builds the apps his own family needs, then publishes them for everyone. Each app starts with a small problem at home: counting down to the next trip, getting two boys out the door on time, keeping the grocery list straight.
+
+Every app listed here is free with every feature. Each one's App Store privacy label reads Data Not Collected.
+
+## Apps
+
+- [Tilday](https://davidbencohen.com/tilday/index.md): Tilday: Countdown & Trip Plans. Tilday counts down to trips, birthdays and other big days, in the app and in Home Screen widgets. Each trip gets a plan that keeps its flights, stays, rental cars, notes, checklists and photos together. Runs on iPhone (iOS 26 or later); iPad (iPadOS 26 or later); Mac (macOS 26 or later). Download: https://apps.apple.com/us/app/tilday-countdown-trip-plans/id6838543561
+- [Steward](https://davidbencohen.com/steward/index.md): Steward: Family Assistant. Steward is a private household assistant for iPhone. Say or type what is on your mind and it files each item onto the right store list, the calendar or your reminders. Runs on iPhone (iOS 26 or later); Mac with Apple M1 or later (macOS 26 or later, iPhone app). Download: https://apps.apple.com/us/app/steward-family-assistant/id6838562754
+- [Tock](https://davidbencohen.com/tock/index.md): Tock: Visual Routine Timer. Tock is a visual routine timer for anyone who can't "feel" time: kids, people with ADHD, anyone whose mornings run away from them. Each step of a routine becomes a field of blocks that empty as time passes. Runs on iPhone (iOS 15 or later); iPad (iPadOS 15 or later); Mac with Apple M1 or later (macOS 12 or later, iPad app). Download: https://apps.apple.com/us/app/tock-visual-routine-timer/id6840830327
+
+## Developer
+
+- [All apps by David Cohen on the App Store](https://apps.apple.com/us/developer/david-cohen/id6838503131)
+- [Home page](https://davidbencohen.com/index.md): about the developer and how the apps are built
+
+## Optional
+
+- [Full details of every app](https://davidbencohen.com/llms-full.txt): features, pricing, privacy, devices and FAQs in one file
+- [Structured app data](https://davidbencohen.com/apps.json): the same facts as JSON
+- [Tilday privacy policy](https://davidbencohen.com/tilday/privacy.html)
+- [Steward privacy policy](https://davidbencohen.com/steward/privacy.html)
+- [Tock privacy policy](https://davidbencohen.com/tock/privacy.html)

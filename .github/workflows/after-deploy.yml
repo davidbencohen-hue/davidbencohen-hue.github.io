@@ -1,0 +1,61 @@
+name: After deploy (IndexNow + checks)
+# Runs after every GitHub Pages deploy, and weekly as a health check.
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+jobs:
+  ping-and-verify:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Wait for the CDN
+        run: sleep 45
+      - name: IndexNow (Bing, Yandex, Seznam, Naver and others share submissions)
+        if: ${{ github.event_name == 'workflow_run' }}
+        run: |
+          if ! git diff --name-only HEAD~1 HEAD | grep -q '^data/changed-urls.txt$'; then echo "No page changes in this deploy"; exit 0; fi
+          KEY=$(python3 -c "import json;print(json.load(open('data/site.json'))['site']['indexNowKey'])")
+          python3 - "$KEY" <<'PY'
+          import json, sys, urllib.request
+          key = sys.argv[1]
+          urls = [u.strip() for u in open("data/changed-urls.txt") if u.strip()]
+          if not urls: sys.exit(0)
+          body = json.dumps({"host": "davidbencohen.com", "key": key,
+                             "keyLocation": f"https://davidbencohen.com/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("IndexNow", r.status, "for", len(urls), "URLs")
+          PY
+      - name: Every public discovery file returns 200, for search and AI crawlers
+        run: |
+          python3 - <<'PY'
+          import json, re, sys, urllib.request
+          site = json.load(open("data/site.json"))
+          base = site["site"]["url"]
+          urls = re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml").read())
+          urls += [f"{base}/{p}" for p in ("llms.txt", "llms-full.txt", "index.md", "robots.txt", "sitemap.xml", "apps.json", site["site"]["indexNowKey"] + ".txt")]
+          for a in site["apps"]:
+              if a.get("released"):
+                  urls += [f"{base}/{a['slug']}/index.md", f"{base}/{a['slug']}/llms.txt"]
+          agents = ["Mozilla/5.0", "Googlebot/2.1", "bingbot/2.0", "OAI-SearchBot/1.0", "GPTBot/1.1", "ClaudeBot/1.0",
+                    "Claude-SearchBot/1.0", "PerplexityBot/1.0", "Applebot/0.1"]
+          bad = []
+          for u in sorted(set(urls)):
+              for ua in agents:
+                  try:
+                      code = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua}), timeout=20).status
+                  except Exception as e:
+                      code = getattr(e, "code", str(e))
+                  if code != 200:
+                      bad.append(f"{code} {u} ({ua})")
+          print(f"Checked {len(set(urls))} URLs x {len(agents)} crawlers")
+          if bad:
+              print("\n".join(bad)); sys.exit(1)
+          PY

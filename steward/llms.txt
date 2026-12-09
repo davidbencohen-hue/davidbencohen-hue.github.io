@@ -1,0 +1,16 @@
+# Steward
+
+> Steward is a private household assistant for iPhone. Say or type what is on your mind and it files each item onto the right store list, the calendar or your reminders.
+
+Steward: Family Assistant is a free app by David Cohen for iPhone (iOS 26 or later); Mac with Apple M1 or later (macOS 26 or later, iPhone app). App Store privacy label: Data Not Collected.
+
+## Docs
+
+- [Overview](https://davidbencohen.com/steward/index.md): features, pricing, devices, privacy and FAQs
+- [App Store listing](https://apps.apple.com/us/app/steward-family-assistant/id6838562754): download
+- [Privacy policy](https://davidbencohen.com/steward/privacy.html)
+- [Support](https://davidbencohen.com/steward/support.html)
+
+## Optional
+
+- [Other apps by David Cohen](https://davidbencohen.com/llms.txt)

@@ -1,0 +1,16 @@
+# Tilday
+
+> Tilday counts down to trips, birthdays and other big days, in the app and in Home Screen widgets. Each trip gets a plan that keeps its flights, stays, rental cars, notes, checklists and photos together.
+
+Tilday: Countdown & Trip Plans is a free app by David Cohen for iPhone (iOS 26 or later); iPad (iPadOS 26 or later); Mac (macOS 26 or later). App Store privacy label: Data Not Collected.
+
+## Docs
+
+- [Overview](https://davidbencohen.com/tilday/index.md): features, pricing, devices, privacy and FAQs
+- [App Store listing](https://apps.apple.com/us/app/tilday-countdown-trip-plans/id6838543561): download
+- [Privacy policy](https://davidbencohen.com/tilday/privacy.html)
+- [Support](https://davidbencohen.com/tilday/support.html)
+
+## Optional
+
+- [Other apps by David Cohen](https://davidbencohen.com/llms.txt)

@@ -1,0 +1,16 @@
+# Tock
+
+> Tock is a visual routine timer for anyone who can't "feel" time: kids, people with ADHD, anyone whose mornings run away from them. Each step of a routine becomes a field of blocks that empty as time passes.
+
+Tock: Visual Routine Timer is a free app by David Cohen for iPhone (iOS 15 or later); iPad (iPadOS 15 or later); Mac with Apple M1 or later (macOS 12 or later, iPad app). App Store privacy label: Data Not Collected.
+
+## Docs
+
+- [Overview](https://davidbencohen.com/tock/index.md): features, pricing, devices, privacy and FAQs
+- [App Store listing](https://apps.apple.com/us/app/tock-visual-routine-timer/id6840830327): download
+- [Privacy policy](https://davidbencohen.com/tock/privacy.html)
+- [Support](https://davidbencohen.com/tock/support.html)
+
+## Optional
+
+- [Other apps by David Cohen](https://davidbencohen.com/llms.txt)

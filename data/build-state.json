@@ -1,0 +1,90 @@
+{
+ "https://davidbencohen.com/": {
+  "hash": "714e52c46f3491f4",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/apps.json": {
+  "hash": "cd5828737072ad92",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/b46a6622d3fd82a6668330aae87c6d13.txt": {
+  "hash": "c794dff7c0d29f40",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/headsup/": {
+  "hash": "14e711ec58ff4c01",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/headsup/index.md": {
+  "hash": "3fa30b13442edc40",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/index.md": {
+  "hash": "62677f995269009f",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/llms-full.txt": {
+  "hash": "a3174f4ba2cd7ea5",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/llms.txt": {
+  "hash": "49ef28de0d6f2e9b",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/pacebar/": {
+  "hash": "eb2b75f1b1b30cce",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/pacebar/index.md": {
+  "hash": "b8af675654391ddd",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/robots.txt": {
+  "hash": "5923bf2e5dc5fb7b",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/spellbug/": {
+  "hash": "7b2c5a5d88a80c2e",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/spellbug/index.md": {
+  "hash": "ed1815e67c6f89a8",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/steward/": {
+  "hash": "7fdf8c3fadf60542",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/steward/index.md": {
+  "hash": "1e08bb61f8541862",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/steward/llms.txt": {
+  "hash": "cb116b3edd2d0247",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/tilday/": {
+  "hash": "ca34ba1aa0aca0d9",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/tilday/index.md": {
+  "hash": "aa4824bd79ba5d57",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/tilday/llms.txt": {
+  "hash": "f045a99a2a3c21a6",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/tock/": {
+  "hash": "12043902cdfeb160",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/tock/index.md": {
+  "hash": "f7b3654fde35c5f3",
+  "lastmod": "2026-12-09"
+ },
+ "https://davidbencohen.com/tock/llms.txt": {
+  "hash": "f0e8859dc51469e4",
+  "lastmod": "2026-12-09"
+ }
+}
