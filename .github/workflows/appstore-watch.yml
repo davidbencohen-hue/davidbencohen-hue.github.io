@@ -1,0 +1,27 @@
+name: App Store watch
+# Weekly: compares the live App Store with data/site.json and opens an issue (emails David) when facts change.
+on:
+  schedule:
+    - cron: "41 11 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/appstore_watch.py
+      - name: Save snapshot
+        run: |
+          git config user.name "discovery-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/appstore-snapshot.json
+          git diff --cached --quiet || (git commit -m "App Store snapshot" && git push)
+      - name: Open an issue when something changed
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ -s appstore-report.md ]; then
+            gh issue create --title "App Store changes to review ($(date +%F))" --body "$(printf 'The live App Store differs from data/site.json. Update the facts there (or ask Claude to) and the site, llms.txt files and sitemap regenerate on push.\n\n'; cat appstore-report.md)"
+          fi
