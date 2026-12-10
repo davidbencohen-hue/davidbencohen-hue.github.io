@@ -30,6 +30,15 @@ if not SITE.get("indexNowKey"):
 outputs = {}  # repo path -> text
 
 
+def meta():
+    """App Store facts for each released app, from the weekly App Store snapshot."""
+    try:
+        snap = json.load(open(os.path.join(ROOT, "data", "appstore-snapshot.json")))
+    except FileNotFoundError:
+        return {}
+    return {a["slug"]: snap[str(a["appStoreId"])] | {"devices": None} for a in APPS if str(a.get("appStoreId")) in snap}
+
+
 def store(slug):
     """Real App Store screenshots saved weekly by the App Store watch workflow (store/<slug>/)."""
     d = os.path.join(ROOT, "store", slug)
@@ -307,7 +316,7 @@ def home_page():
 {ld_tags(home_ld())}"""
     pub = [{k: a.get(k) for k in ("slug", "name", "storeName", "subtitle", "summary", "released", "appStoreUrl", "icon", "privacyUrl", "supportUrl", "devices", "features", "description")} for a in APPS]
     return (tpl.replace("<!--HEAD-->", headx)
-               .replace("/*APPDATA*/", "window.STORE=" + json.dumps({a["slug"]: store(a["slug"]) for a in APPS}) + ";window.RENDERS=" + json.dumps({a["slug"]: renders(a["slug"]) for a in APPS}) + ";window.APPS=" + json.dumps(pub, ensure_ascii=False) + ";window.SITE=" + json.dumps({k: SITE[k] for k in ("name", "about", "email", "developerUrl", "principles", "location")}, ensure_ascii=False) + ";")
+               .replace("/*APPDATA*/", "window.META=" + json.dumps(meta()) + ";window.STORE=" + json.dumps({a["slug"]: store(a["slug"]) for a in APPS}) + ";window.RENDERS=" + json.dumps({a["slug"]: renders(a["slug"]) for a in APPS}) + ";window.APPS=" + json.dumps(pub, ensure_ascii=False) + ";window.SITE=" + json.dumps({k: SITE[k] for k in ("name", "about", "email", "developerUrl", "principles", "location")}, ensure_ascii=False) + ";")
                .replace("<!--BEACON-->", beacon()))
 
 

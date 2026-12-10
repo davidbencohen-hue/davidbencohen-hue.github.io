@@ -20,7 +20,12 @@ for tid, x in live.items():
          "minOS": x.get("minimumOsVersion"), "genre": x.get("primaryGenreName"),
          "devices": sorted(set(d.split("-")[0] for d in x.get("supportedDevices", []))),
          "descriptionHash": hashlib.sha256((x.get("description") or "").encode()).hexdigest()[:12],
-         "url": x.get("trackViewUrl", "").split("?")[0]}
+         "url": x.get("trackViewUrl", "").split("?")[0],
+         # Shown on the site's App Store-style app pages.
+         "seller": x.get("sellerName") or x.get("artistName"), "age": x.get("contentAdvisoryRating"),
+         "sizeMB": round((int(x.get("fileSizeBytes") or 0)) / 1e6, 1), "languages": x.get("languageCodesISO2A", []),
+         "releaseNotes": x.get("releaseNotes"), "versionDate": (x.get("currentVersionReleaseDate") or "")[:10],
+         "rating": x.get("averageUserRating"), "ratings": x.get("userRatingCount")}
     snap[tid] = s
     if tid not in known:
         report.append(f"- **New app live:** {s['name']} ({s['url']}). Add it to data/site.json as released.")
