@@ -361,8 +361,8 @@ function icon(slug,size){
  if(a)return `<span class="ic" style="width:${size}px;height:${size}px"><img src="${a.icon}" alt=""></span>`;
  return `<span class="ic glyph g-${slug==='contact'?'mail':slug==='web'?'web':'about'}" style="width:${size}px;height:${size}px">${GLYPH[slug]}</span>`;
 }
-const href=s=>byId[s]?('/'+s+'/'):s==='contact'?'mailto:'+SITE.email:s==='web'?'/apps/':'/#about';
-const opens=s=>s==='web'||s==='contact'?'':` data-open="${s}"`;
+const href=s=>byId[s]?(byId[s].released?byId[s].appStoreUrl:'/'+s+'/'):s==='contact'?'mailto:'+SITE.email:s==='web'?'/apps/':'/#about';
+const opens=s=>s==='web'||s==='contact'?'':(byId[s]&&byId[s].released)?' target="_blank" rel="noopener"':` data-open="${s}"`;
 function appEl(slug,size){return `<a class="app" href="${href(slug)}"${opens(slug)}>${icon(slug,size)}<span>${byId[slug]?byId[slug].name:LABEL[slug]}</span></a>`}
 
 /* ---------- widgets: only real pictures ---------- */
