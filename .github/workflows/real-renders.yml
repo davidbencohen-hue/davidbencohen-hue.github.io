@@ -40,6 +40,7 @@ jobs:
       - run: |
           for d in got/render-*/*/; do s=$(basename "$d"); ls "$d"/source.json >/dev/null 2>&1 || continue
             rm -rf "renders/$s"; mkdir -p "renders/$s"; cp "$d"/* "renders/$s/"; done
-          git add renders; git diff --cached --quiet && exit 0
+          python3 scripts/build.py
+          git add -A; git diff --cached --quiet && exit 0
           git -c user.name=render-bot -c user.email=davidben13@gmail.com commit -m "Real renders from the apps' Swift code"
           git push
