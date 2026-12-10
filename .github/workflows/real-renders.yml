@@ -1,0 +1,45 @@
+# Real app screens and widgets for the home page, made from each app's own Swift code on GitHub's macOS
+# runners (Xcode + iOS Simulator). Free for this public repo. Needs secret APPS_READ_TOKEN: a fine-grained
+# token with read-only Contents access to the app repos.
+name: real-renders
+on:
+  workflow_dispatch:
+  schedule: [{cron: "23 9 * * *"}]
+permissions: {contents: write}
+concurrency: {group: real-renders, cancel-in-progress: false}
+jobs:
+  render:
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {slug: tilday, repo: trips-ios}
+          - {slug: steward, repo: steward-ios}
+          - {slug: tock, repo: tock-ios}
+          - {slug: pacebar, repo: tally-ios}
+          - {slug: headsup, repo: headsup-ios}
+          - {slug: spellbug, repo: scanspell-ios}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: "davidbencohen-hue/${{ matrix.repo }}", token: "${{ secrets.APPS_READ_TOKEN }}", path: app}
+      - run: scripts/render-ci.sh ${{ matrix.slug }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "render-${{ matrix.slug }}", path: out/, if-no-files-found: ignore}
+  publish:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: got, pattern: "render-*"}
+      - run: |
+          for d in got/render-*/*/; do s=$(basename "$d"); ls "$d"/source.json >/dev/null 2>&1 || continue
+            rm -rf "renders/$s"; mkdir -p "renders/$s"; cp "$d"/* "renders/$s/"; done
+          git add renders; git diff --cached --quiet && exit 0
+          git -c user.name=render-bot -c user.email=davidben13@gmail.com commit -m "Real renders from the apps' Swift code"
+          git push
