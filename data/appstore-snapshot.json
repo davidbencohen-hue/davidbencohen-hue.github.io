@@ -1,5 +1,6 @@
 {
  "6838543561": {
+  "age": "4+",
   "descriptionHash": "d75ca1cd3c6e",
   "devices": [
    "MacDesktop",
@@ -137,13 +138,23 @@
    "iPodTouchSixthGen"
   ],
   "genre": "Travel",
+  "languages": [
+   "EN"
+  ],
   "minOS": "26.0",
   "name": "Tilday: Countdown & Trip Plans",
   "price": "Free",
+  "rating": 5,
+  "ratings": 3,
+  "releaseNotes": "\u2022 Fixes widgets that could stay blank or stuck loading\n\u2022 Safer, better online photo search\n\u2022 Create a countdown photo with Image Playground",
+  "seller": "David Cohen",
+  "sizeMB": 7.2,
   "url": "https://apps.apple.com/us/app/tilday-countdown-trip-plans/id6838543561",
-  "version": "1.2.1"
+  "version": "1.2.1",
+  "versionDate": "2026-12-07"
  },
  "6838562754": {
+  "age": "4+",
   "descriptionHash": "d13443b5ed8c",
   "devices": [
    "iPad611",
@@ -280,13 +291,23 @@
    "iPodTouchSixthGen"
   ],
   "genre": "Productivity",
+  "languages": [
+   "EN"
+  ],
   "minOS": "26.0",
   "name": "Steward: Family Assistant",
   "price": "Free",
+  "rating": 0,
+  "ratings": 0,
+  "releaseNotes": "\u2022 Family Sharing: share your lists with your spouse. What one of you adds or checks off shows up on the other's iPhone right away.\n\u2022 Prices: see what the things you buy every week cost at H-E-B, Target, Walmart, Amazon and Whole Foods. Works for exact products and plain items like blueberries or Honeycrisp apples, comparing the same product at every store by price per pound or ounce.\n\u2022 Real products with photos as you type, straight from the store.\n\u2022 Tap a price to open that store's app or site.",
+  "seller": "David Cohen",
+  "sizeMB": 4.9,
   "url": "https://apps.apple.com/us/app/steward-family-assistant/id6838562754",
-  "version": "1.2"
+  "version": "1.2",
+  "versionDate": "2026-11-30"
  },
  "6840830327": {
+  "age": "4+",
   "descriptionHash": "43c4b6b504b2",
   "devices": [
    "iPad611",
@@ -423,10 +444,19 @@
    "iPodTouchSixthGen"
   ],
   "genre": "Productivity",
+  "languages": [
+   "EN"
+  ],
   "minOS": "15.0",
   "name": "Tock: Visual Routine Timer",
   "price": "Free",
+  "rating": 0,
+  "ratings": 0,
+  "releaseNotes": null,
+  "seller": "David Cohen",
+  "sizeMB": 1.9,
   "url": "https://apps.apple.com/us/app/tock-visual-routine-timer/id6840830327",
-  "version": "1.0"
+  "version": "1.0",
+  "versionDate": "2026-12-03"
  }
 }
